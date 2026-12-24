@@ -1,0 +1,708 @@
+/* ═══════════════════════════════════════════════════════
+   seasonal.css — Bangladesh Six Seasons & Annual Celebrations
+   Lightweight CSS/SVG overlays, GPU-composited animations,
+   pointer-events: none, dark & light theme harmony, and
+   full prefers-reduced-motion support.
+═══════════════════════════════════════════════════════ */
+
+/* ─── BASE SEASONAL CONTAINER ─── */
+.bd-season-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ═══════════════════════════════════════════════════════
+   1. SUMMER — গ্রীষ্ম (বৈশাখ – জ্যৈষ্ঠ)
+   Warm, bright, peaceful golden sunlight — NO falling particles
+═══════════════════════════════════════════════════════ */
+.season-summer-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 42% at 88% -6%, rgba(251, 191, 36, 0.14), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 12% 8%, rgba(253, 224, 71, 0.06), transparent 65%);
+}
+
+[data-theme="light"] .season-summer-glow {
+  background:
+    radial-gradient(ellipse 55% 42% at 88% -6%, rgba(245, 158, 11, 0.14), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 12% 8%, rgba(251, 191, 36, 0.08), transparent 65%);
+}
+
+.summer-sunbeams {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 195deg,
+    transparent 0deg,
+    rgba(253, 224, 71, 0.09) 14deg,
+    transparent 30deg,
+    rgba(251, 191, 36, 0.07) 48deg,
+    transparent 64deg,
+    rgba(253, 224, 71, 0.08) 82deg,
+    transparent 100deg,
+    transparent 360deg
+  );
+  filter: blur(18px);
+  animation: summer-sun-breathe 12s ease-in-out infinite;
+}
+
+@keyframes summer-sun-breathe {
+  0%, 100% { opacity: 0.72; transform: scale(1) rotate(0deg); }
+  50%       { opacity: 1;    transform: scale(1.06) rotate(4deg); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   2. RAINY SEASON — বর্ষা (আষাঢ় – শ্রাবণ)
+   Natural monsoon raindrops, subtle ripples, lush green tint
+═══════════════════════════════════════════════════════ */
+.season-rainy-ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, transparent 45%, rgba(15, 118, 110, 0.07) 100%);
+}
+
+[data-theme="light"] .season-rainy-ambient {
+  background:
+    linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, transparent 45%, rgba(6, 95, 70, 0.06) 100%);
+}
+
+.rain-lightning {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 35% at 70% 0%, rgba(226, 232, 240, 0.14), transparent 70%);
+  opacity: 0;
+  animation: distant-lightning 19s ease-in-out infinite;
+}
+
+@keyframes distant-lightning {
+  0%, 88%, 93%, 100% { opacity: 0; }
+  89% { opacity: 0.45; }
+  90.5% { opacity: 0.1; }
+  91.5% { opacity: 0.35; }
+}
+
+.raindrop {
+  position: absolute;
+  top: -32px;
+  left: var(--rain-x, 50%);
+  width: var(--rain-width, 1.5px);
+  height: var(--rain-len, 18px);
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, rgba(148, 210, 235, 0.62));
+  opacity: var(--rain-opacity, 0.45);
+  will-change: transform;
+  animation: monsoon-fall var(--rain-duration, 1.4s) linear var(--rain-delay, 0s) infinite;
+}
+
+[data-theme="light"] .raindrop {
+  background: linear-gradient(180deg, transparent, rgba(14, 116, 144, 0.42));
+}
+
+@keyframes monsoon-fall {
+  0%   { transform: translate3d(0, -30px, 0) rotate(8deg); }
+  100% { transform: translate3d(-48px, 106vh, 0) rotate(8deg); }
+}
+
+.rain-ripple {
+  position: absolute;
+  bottom: 10px;
+  left: var(--ripple-x, 50%);
+  width: 28px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 210, 235, 0.38);
+  opacity: 0;
+  transform: scale(0.25);
+  animation: water-ripple var(--ripple-duration, 3.2s) ease-out var(--ripple-delay, 0s) infinite;
+}
+
+[data-theme="light"] .rain-ripple {
+  border-color: rgba(14, 116, 144, 0.3);
+}
+
+@keyframes water-ripple {
+  0%   { opacity: 0;    transform: scale(0.2); }
+  15%  { opacity: 0.55; }
+  100% { opacity: 0;    transform: scale(1.7); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   3. AUTUMN — শরৎ (ভাদ্র – আশ্বিন)
+   Full Durga Puja-inspired atmosphere: swaying white Kash
+   flowers (কাশফুল), traditional Bengali alpana, red/white/gold
+═══════════════════════════════════════════════════════ */
+.season-autumn-ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 35% at 50% 0%, rgba(245, 158, 11, 0.08), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 10% 100%, rgba(220, 38, 38, 0.06), transparent 65%),
+    radial-gradient(ellipse 45% 30% at 90% 100%, rgba(212, 175, 55, 0.07), transparent 65%);
+}
+
+.bd-season-layer.is-durga-puja-peak .season-autumn-ambient {
+  background:
+    radial-gradient(ellipse 70% 42% at 50% 0%, rgba(220, 38, 38, 0.11), transparent 68%),
+    radial-gradient(ellipse 55% 32% at 50% 0%, rgba(234, 179, 8, 0.11), transparent 55%),
+    radial-gradient(ellipse 48% 32% at 10% 100%, rgba(220, 38, 38, 0.09), transparent 65%),
+    radial-gradient(ellipse 48% 32% at 90% 100%, rgba(212, 175, 55, 0.1), transparent 65%);
+}
+
+/* Delicate Bengali Alpana corner mandalas */
+.sharot-alpana {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  opacity: 0.2;
+  transition: opacity 0.4s ease;
+}
+
+[data-theme="light"] .sharot-alpana {
+  opacity: 0.24;
+}
+
+.bd-season-layer.is-durga-puja-peak .sharot-alpana {
+  opacity: 0.34;
+}
+
+.sharot-alpana-tl {
+  top: calc(var(--nav-height) - 24px);
+  left: -48px;
+}
+
+.sharot-alpana-tr {
+  top: calc(var(--nav-height) - 24px);
+  right: -48px;
+  transform: scaleX(-1);
+}
+
+/* Enhanced festive Durga Puja top accent strip (during festival peak only) */
+.puja-peak-ribbon {
+  position: absolute;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 5%, #DC2626 25%, #F59E0B 50%, #DC2626 75%, transparent 95%);
+  opacity: 0.72;
+}
+
+/* Swaying White Kash Flowers (কাশফুল) anchored softly at bottom corners */
+.sharot-kash-cluster {
+  position: absolute;
+  bottom: -4px;
+  width: 240px;
+  height: 165px;
+  opacity: 0.72;
+}
+
+[data-theme="light"] .sharot-kash-cluster {
+  opacity: 0.78;
+}
+
+.sharot-kash-left {
+  left: -12px;
+}
+
+.sharot-kash-right {
+  right: -12px;
+  transform: scaleX(-1);
+}
+
+.kash-stalk {
+  transform-origin: bottom center;
+  animation: kash-sway var(--kash-speed, 5.5s) ease-in-out var(--kash-delay, 0s) infinite;
+}
+
+@keyframes kash-sway {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50%       { transform: rotate(4.2deg); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   4. LATE AUTUMN — হেমন্ত (কার্তিক – অগ্রহায়ণ)
+   Mature ripe golden Bangladeshi rice paddy (পাকা ধান)
+   with heavy arching grain panicles, golden-green leaves,
+   and green stems anchored softly to the viewport bottom.
+═══════════════════════════════════════════════════════ */
+.season-hemonto-ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      0deg,
+      rgba(217, 119, 6, 0.09) 0%,
+      rgba(234, 179, 8, 0.05) 11%,
+      rgba(101, 163, 13, 0.03) 20%,
+      transparent 34%
+    );
+}
+
+[data-theme="light"] .season-hemonto-ambient {
+  background:
+    linear-gradient(
+      0deg,
+      rgba(217, 119, 6, 0.1) 0%,
+      rgba(234, 179, 8, 0.05) 12%,
+      rgba(77, 124, 15, 0.03) 22%,
+      transparent 34%
+    );
+}
+
+/* Give the footer clean bottom clearance during Hemonto so footer text
+   and controls always sit comfortably above the fixed ripe paddy strip */
+html[data-season="late_autumn"] .footer {
+  padding-bottom: calc(2rem + 84px);
+}
+
+.hemonto-paddy-field {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 78px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hemonto-paddy-layer {
+  position: absolute;
+  left: -24px;
+  right: -24px;
+  bottom: -2px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hemonto-paddy-back {
+  height: 76px;
+  opacity: 0.56;
+  filter: saturate(0.92);
+  transform: translateX(36px);
+}
+
+.hemonto-paddy-front {
+  height: 72px;
+  opacity: 0.88;
+}
+
+[data-theme="light"] .hemonto-paddy-back {
+  opacity: 0.62;
+}
+
+[data-theme="light"] .hemonto-paddy-front {
+  opacity: 0.92;
+}
+
+.paddy-cluster {
+  flex: 1 0 auto;
+  width: 148px;
+  height: 100%;
+  overflow: visible;
+  margin: 0 -16px;
+}
+
+.paddy-stalk {
+  transform-origin: bottom center;
+  animation: paddy-harvest-sway var(--paddy-speed, 5.4s) ease-in-out var(--paddy-delay, 0s) infinite;
+}
+
+.paddy-leaf {
+  transform-origin: bottom center;
+  animation: paddy-leaf-sway var(--paddy-speed, 4.8s) ease-in-out var(--paddy-delay, 0s) infinite;
+}
+
+@keyframes paddy-harvest-sway {
+  0%, 100% { transform: rotate(-2.6deg); }
+  50%       { transform: rotate(3.2deg); }
+}
+
+@keyframes paddy-leaf-sway {
+  0%, 100% { transform: rotate(-3.4deg); }
+  50%       { transform: rotate(3.8deg); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   5. WINTER — শীত (পৌষ – মাঘ)
+   Gentle animated snowfall + cool blue-white atmosphere
+═══════════════════════════════════════════════════════ */
+.season-winter-ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 32% at 50% 0%, rgba(186, 230, 253, 0.08), transparent 70%);
+}
+
+[data-theme="light"] .season-winter-ambient {
+  background:
+    radial-gradient(ellipse 65% 32% at 50% 0%, rgba(14, 165, 233, 0.06), transparent 70%);
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  left: var(--snow-x, 50%);
+  width: var(--snow-size, 5px);
+  height: var(--snow-size, 5px);
+  border-radius: 50%;
+  background: rgba(240, 249, 255, 0.86);
+  box-shadow: 0 0 6px rgba(186, 230, 253, 0.45);
+  opacity: var(--snow-opacity, 0.48);
+  will-change: transform;
+  animation: snowfall-drop var(--snow-duration, 13s) linear var(--snow-delay, 0s) infinite;
+}
+
+[data-theme="light"] .snowflake {
+  background: rgba(100, 116, 139, 0.42);
+  box-shadow: 0 0 4px rgba(2, 132, 199, 0.24);
+}
+
+@keyframes snowfall-drop {
+  0%   { transform: translate3d(0, -10px, 0); }
+  25%  { transform: translate3d(var(--snow-drift, 18px), 25vh, 0); }
+  50%  { transform: translate3d(calc(var(--snow-drift, 18px) * -0.6), 52vh, 0); }
+  75%  { transform: translate3d(calc(var(--snow-drift, 18px) * 0.8), 78vh, 0); }
+  100% { transform: translate3d(calc(var(--snow-drift, 18px) * -0.4), 106vh, 0); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   6. SPRING — বসন্ত (ফাল্গুন – চৈত্র)
+   Falling flower petals & fresh green leaves drifting gently
+═══════════════════════════════════════════════════════ */
+.season-spring-ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 32% at 15% 0%, rgba(251, 113, 133, 0.06), transparent 65%),
+    radial-gradient(ellipse 55% 32% at 85% 0%, rgba(74, 222, 128, 0.06), transparent 65%);
+}
+
+.spring-particle {
+  position: absolute;
+  top: -18px;
+  left: var(--sp-x, 50%);
+  opacity: var(--sp-opacity, 0.62);
+  will-change: transform;
+  animation: spring-drift var(--sp-duration, 12s) linear var(--sp-delay, 0s) infinite;
+}
+
+.spring-petal {
+  width: var(--sp-size, 10px);
+  height: calc(var(--sp-size, 10px) * 0.68);
+  border-radius: 70% 30% 65% 35% / 60% 40% 60% 40%;
+  background: var(--sp-color, #FB7185);
+}
+
+.spring-leaf {
+  width: var(--sp-size, 11px);
+  height: calc(var(--sp-size, 11px) * 0.52);
+  border-radius: 90% 10% 90% 10% / 75% 25% 75% 25%;
+  background: linear-gradient(135deg, #4ADE80, #16A34A);
+}
+
+@keyframes spring-drift {
+  0%   { transform: translate3d(0, -18px, 0) rotate(0deg); }
+  25%  { transform: translate3d(var(--sp-drift, 28px), 26vh, 0) rotate(85deg); }
+  50%  { transform: translate3d(calc(var(--sp-drift, 28px) * -0.5), 54vh, 0) rotate(175deg); }
+  75%  { transform: translate3d(calc(var(--sp-drift, 28px) * 0.7), 80vh, 0) rotate(265deg); }
+  100% { transform: translate3d(calc(var(--sp-drift, 28px) * -0.3), 106vh, 0) rotate(355deg); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   ANNUAL CELEBRATION POPUP THEMES (7 distinct identities)
+═══════════════════════════════════════════════════════ */
+.celebration-hero-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.celebration-art {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.celebration-banner-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.celebration-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin: 0.2rem 0 0;
+  line-height: 1.45;
+}
+
+.celebration-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.celebration-signature {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 0.15rem;
+}
+
+.celebration-btn {
+  color: #FFFFFF;
+  border-width: 2px;
+  border-style: solid;
+}
+.celebration-btn:hover,
+.celebration-btn:focus-visible {
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* 1. Happy New Year (Jan 1) — Gold & Midnight Blue */
+.site-notice-new-year {
+  border-color: rgba(234, 179, 8, 0.45);
+}
+.site-notice-new-year .site-notice-accent-bar {
+  background: linear-gradient(90deg, #1E3A8A, #EAB308, #1E3A8A);
+}
+.site-notice-new-year .celebration-eyebrow { color: #FACC15; }
+[data-theme="light"] .site-notice-new-year .celebration-eyebrow { color: #1E3A8A; }
+.site-notice-new-year .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.28), rgba(234, 179, 8, 0.14));
+  border-color: rgba(234, 179, 8, 0.3);
+}
+[data-theme="light"] .site-notice-new-year .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.08), rgba(234, 179, 8, 0.12));
+}
+.site-notice-new-year .celebration-btn {
+  background: linear-gradient(135deg, #1E3A8A, #1D4ED8);
+  border-color: #1D4ED8;
+}
+
+/* 2. International Mother Language Day (Feb 21) — Solemn Red, White & Black */
+.site-notice-language-day {
+  border-color: rgba(220, 38, 38, 0.38);
+}
+.site-notice-language-day .site-notice-accent-bar {
+  background: linear-gradient(90deg, #111827, #DC2626, #E5E7EB, #111827);
+}
+.site-notice-language-day .celebration-eyebrow { color: #F87171; }
+[data-theme="light"] .site-notice-language-day .celebration-eyebrow { color: #B91C1C; }
+.site-notice-language-day .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.48), rgba(220, 38, 38, 0.12));
+  border-color: rgba(220, 38, 38, 0.28);
+}
+[data-theme="light"] .site-notice-language-day .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.06), rgba(220, 38, 38, 0.07));
+  border-color: rgba(15, 23, 42, 0.15);
+}
+.site-notice-language-day .celebration-btn {
+  background: #1F2937;
+  border-color: #374151;
+}
+.site-notice-language-day .celebration-btn:hover {
+  background: #111827;
+  border-color: #DC2626;
+}
+
+/* 3. Independence Day of Bangladesh (Mar 26) — National Green & Red */
+.site-notice-independence {
+  border-color: rgba(0, 106, 78, 0.55);
+}
+.site-notice-independence .site-notice-accent-bar {
+  background: linear-gradient(90deg, #006A4E 0%, #006A4E 42%, #F42A41 50%, #006A4E 58%, #006A4E 100%);
+}
+.site-notice-independence .celebration-eyebrow { color: #34D399; }
+[data-theme="light"] .site-notice-independence .celebration-eyebrow { color: #006A4E; }
+.site-notice-independence .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(0, 106, 78, 0.26), rgba(244, 42, 65, 0.12));
+  border-color: rgba(0, 106, 78, 0.35);
+}
+[data-theme="light"] .site-notice-independence .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(0, 106, 78, 0.09), rgba(244, 42, 65, 0.07));
+}
+.site-notice-independence .celebration-btn {
+  background: #006A4E;
+  border-color: #006A4E;
+}
+.site-notice-independence .celebration-btn:hover {
+  background: #00543D;
+  border-color: #00543D;
+}
+
+/* 4. Pohela Boishakh (Apr 14–15) — Traditional Bengali Red & White */
+.site-notice-boishakh {
+  border-color: rgba(220, 38, 38, 0.45);
+}
+.site-notice-boishakh .site-notice-accent-bar {
+  background: linear-gradient(90deg, #DC2626, #F8FAFC, #DC2626);
+}
+.site-notice-boishakh .celebration-eyebrow { color: #FCA5A5; }
+[data-theme="light"] .site-notice-boishakh .celebration-eyebrow { color: #B91C1C; }
+.site-notice-boishakh .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.24), rgba(248, 250, 252, 0.08));
+  border-color: rgba(220, 38, 38, 0.35);
+}
+[data-theme="light"] .site-notice-boishakh .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(254, 242, 242, 0.9));
+  border-color: rgba(220, 38, 38, 0.25);
+}
+.site-notice-boishakh .celebration-btn {
+  background: #B91C1C;
+  border-color: #B91C1C;
+}
+.site-notice-boishakh .celebration-btn:hover {
+  background: #991B1B;
+  border-color: #991B1B;
+}
+
+/* 5. Victory Day (Dec 16) — Distinct 1971 Memorial Green, Crimson & Gold */
+.site-notice-victory {
+  border-color: rgba(244, 42, 65, 0.42);
+}
+.site-notice-victory .site-notice-accent-bar {
+  background: linear-gradient(90deg, #F42A41, #D97706, #006A4E);
+}
+.site-notice-victory .celebration-eyebrow { color: #FB7185; }
+[data-theme="light"] .site-notice-victory .celebration-eyebrow { color: #B91C1C; }
+.site-notice-victory .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(153, 27, 27, 0.22), rgba(0, 106, 78, 0.24));
+  border-color: rgba(244, 42, 65, 0.3);
+}
+[data-theme="light"] .site-notice-victory .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(244, 42, 65, 0.08), rgba(0, 106, 78, 0.09));
+}
+.site-notice-victory .celebration-btn {
+  background: linear-gradient(135deg, #006A4E, #B91C1C);
+  border-color: #006A4E;
+}
+
+/* 6. Merry Christmas (Dec 25) — Evergreen, Gold & Crimson */
+.site-notice-christmas {
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: var(--shadow-lg), 0 0 36px rgba(212, 175, 55, 0.14);
+}
+[data-theme="light"] .site-notice-christmas {
+  border-color: rgba(22, 101, 52, 0.35);
+}
+.site-notice-christmas .site-notice-accent-bar {
+  background: linear-gradient(90deg, #166534, #D4AF37, #B91C1C);
+}
+.site-notice-christmas .celebration-eyebrow { color: #EAB308; }
+[data-theme="light"] .site-notice-christmas .celebration-eyebrow { color: #15803D; }
+.site-notice-christmas .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(20, 83, 45, 0.24), rgba(212, 175, 55, 0.12));
+  border-color: rgba(212, 175, 55, 0.28);
+}
+[data-theme="light"] .site-notice-christmas .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(22, 101, 52, 0.08), rgba(212, 175, 55, 0.12));
+  border-color: rgba(22, 101, 52, 0.2);
+}
+.site-notice-christmas .celebration-btn {
+  background: linear-gradient(135deg, #15803D, #166534);
+  border-color: #15803D;
+}
+
+/* 7. Durga Puja — Traditional Bengali Red, White & Gold */
+.site-notice-durga-puja {
+  border-color: rgba(220, 38, 38, 0.48);
+  box-shadow: var(--shadow-lg), 0 0 34px rgba(212, 175, 55, 0.16);
+}
+.site-notice-durga-puja .site-notice-accent-bar {
+  background: linear-gradient(90deg, #B91C1C, #F59E0B, #FEF2F2, #F59E0B, #B91C1C);
+}
+.site-notice-durga-puja .celebration-eyebrow { color: #FBBF24; }
+[data-theme="light"] .site-notice-durga-puja .celebration-eyebrow { color: #B91C1C; }
+.site-notice-durga-puja .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.26), rgba(245, 158, 11, 0.15));
+  border-color: rgba(245, 158, 11, 0.35);
+}
+[data-theme="light"] .site-notice-durga-puja .celebration-hero-banner {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.09), rgba(245, 158, 11, 0.12));
+  border-color: rgba(220, 38, 38, 0.25);
+}
+.site-notice-durga-puja .celebration-btn {
+  background: linear-gradient(135deg, #B91C1C, #D97706);
+  border-color: #B91C1C;
+}
+
+/* ─── RESPONSIVE SEASONAL ADJUSTMENTS ─── */
+@media (max-width: 768px) {
+  .sharot-alpana {
+    width: 120px;
+    height: 120px;
+  }
+  .sharot-kash-cluster {
+    width: 145px;
+    height: 108px;
+    opacity: 0.58;
+  }
+  html[data-season="late_autumn"] .footer {
+    padding-bottom: calc(2rem + 62px);
+  }
+  .hemonto-paddy-field {
+    height: 56px;
+  }
+  .hemonto-paddy-back {
+    height: 54px;
+    opacity: 0.48;
+    transform: translateX(20px);
+  }
+  .hemonto-paddy-front {
+    height: 52px;
+    opacity: 0.8;
+  }
+  .paddy-cluster {
+    width: 112px;
+    margin: 0 -12px;
+  }
+  .summer-sunbeams {
+    width: 320px;
+    height: 320px;
+  }
+}
+
+/* ─── REDUCED MOTION RESPECT ─── */
+@media (prefers-reduced-motion: reduce) {
+  .summer-sunbeams,
+  .rain-lightning,
+  .raindrop,
+  .rain-ripple,
+  .kash-stalk,
+  .paddy-stalk,
+  .paddy-leaf,
+  .snowflake,
+  .spring-particle {
+    animation: none !important;
+  }
+  .raindrop,
+  .rain-ripple,
+  .rain-lightning,
+  .snowflake,
+  .spring-particle {
+    display: none !important;
+  }
+}

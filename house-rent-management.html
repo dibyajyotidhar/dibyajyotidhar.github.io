@@ -53,6 +53,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/project.css" />
+  <link rel="stylesheet" href="css/seasonal.css" />
 </head>
 <body>
 
@@ -197,7 +198,7 @@
               <div class="aalaya-editions-grid">
 
                 <!-- Offline Version — Released -->
-                <article class="aalaya-edition-card aalaya-edition-offline" aria-labelledby="offline-edition-title">
+                <article id="offline-edition" class="aalaya-edition-card aalaya-edition-offline" aria-labelledby="offline-edition-title">
                   <div class="aalaya-edition-head">
                     <div class="aalaya-edition-head-top">
                       <h3 id="offline-edition-title">
@@ -707,6 +708,26 @@
               </div>
             </section>
 
+            <!-- PRODUCT-FOCUSED CLOSING CTA -->
+            <section class="project-section reveal-up" aria-labelledby="aalaya-closing-cta-heading">
+              <div class="aalaya-closing-cta">
+                <span class="aalaya-closing-eyebrow">
+                  <i class="fa-brands fa-windows" aria-hidden="true"></i> AALAYA v4.0.0 · Offline Windows Edition
+                </span>
+                <h2 id="aalaya-closing-cta-heading" class="aalaya-closing-title">
+                  Looking for an Offline Property Management Solution?
+                </h2>
+                <p class="aalaya-closing-desc">
+                  Discover AALAYA, a modern Windows desktop application designed to simplify property management. Manage properties, apartments, tenants, rent collection, payments, maintenance, and financial records — all without requiring an internet connection.
+                </p>
+                <div class="aalaya-closing-actions">
+                  <a href="#offline-edition" class="btn btn-primary">
+                    <i class="fa-solid fa-compass" aria-hidden="true"></i> Explore AALAYA Offline
+                  </a>
+                </div>
+              </div>
+            </section>
+
           </div>
 
           <!-- SIDEBAR -->
@@ -777,9 +798,10 @@
             </div>
 
             <div class="sidebar-card sidebar-card-cta reveal-up" style="--delay:0.2s">
-              <p>Interested in AALAYA's architecture, migration from JavaFX to Rust/Tauri, or QA approach?</p>
-              <a href="index.html#contact" class="btn btn-primary btn-block">
-                <i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact Me
+              <h3 class="sidebar-card-title">AALAYA Offline v4.0.0</h3>
+              <p>Looking for an offline Windows desktop solution for managing properties, tenants, rent, and finances?</p>
+              <a href="#offline-edition" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-compass" aria-hidden="true"></i> Explore AALAYA Offline
               </a>
             </div>
 
@@ -818,6 +840,7 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/site-config.js"></script>
   <script src="js/notices.js"></script>
 </body>
 </html>

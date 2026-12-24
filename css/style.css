@@ -2135,8 +2135,8 @@ button {
 }
 
 /* ═══════════════════════════════════════════════════════
-   CONTENT STACKING FOR BACKGROUND SNOWFALL
-   Ensures seasonal snowfall stays softly behind all
+   CONTENT STACKING FOR SEASONAL BACKGROUND LAYERS
+   Ensures seasonal decorations stay softly behind all
    content containers while remaining visible over
    primary and alternating section backgrounds.
 ═══════════════════════════════════════════════════════ */
@@ -2151,59 +2151,8 @@ button {
 }
 
 /* ═══════════════════════════════════════════════════════
-   CHRISTMAS SNOWFALL (Seasonal — Dec 24–26)
-   Lightweight, GPU-composited, pointer-events: none
-═══════════════════════════════════════════════════════ */
-.christmas-snowfall {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.snowflake {
-  position: absolute;
-  top: -12px;
-  left: var(--snow-x, 50%);
-  width: var(--snow-size, 5px);
-  height: var(--snow-size, 5px);
-  border-radius: 50%;
-  background: rgba(241, 245, 249, 0.82);
-  box-shadow: 0 0 6px rgba(241, 245, 249, 0.35);
-  opacity: var(--snow-opacity, 0.45);
-  will-change: transform;
-  animation:
-    snowfall-drop var(--snow-duration, 13s) linear var(--snow-delay, 0s) infinite;
-}
-
-[data-theme="light"] .snowflake {
-  background: rgba(100, 116, 139, 0.42);
-  box-shadow: 0 0 4px rgba(2, 132, 199, 0.22);
-}
-
-@keyframes snowfall-drop {
-  0% {
-    transform: translate3d(0, -10px, 0);
-  }
-  25% {
-    transform: translate3d(var(--snow-drift, 18px), 25vh, 0);
-  }
-  50% {
-    transform: translate3d(calc(var(--snow-drift, 18px) * -0.6), 52vh, 0);
-  }
-  75% {
-    transform: translate3d(calc(var(--snow-drift, 18px) * 0.8), 78vh, 0);
-  }
-  100% {
-    transform: translate3d(calc(var(--snow-drift, 18px) * -0.4), 106vh, 0);
-  }
-}
-
-/* ═══════════════════════════════════════════════════════
    SITE POPUPS (Non-blocking floating notices)
-   1. Phone Number MNP Notice
-   2. Seasonal Christmas Greeting
+   Shared base layout for Phone Notice & Annual Celebrations
 ═══════════════════════════════════════════════════════ */
 .site-notice-popup {
   position: fixed;
@@ -2352,101 +2301,6 @@ button {
   outline-offset: 1px;
 }
 
-/* ─── Christmas Greeting Variant ─── */
-.site-notice-christmas {
-  border-color: rgba(212, 175, 55, 0.45);
-  box-shadow: var(--shadow-lg), 0 0 36px rgba(212, 175, 55, 0.14);
-}
-
-[data-theme="light"] .site-notice-christmas {
-  border-color: rgba(22, 101, 52, 0.35);
-  box-shadow: var(--shadow-lg), 0 8px 30px rgba(22, 101, 52, 0.12);
-}
-
-.site-notice-christmas .site-notice-accent-bar {
-  background: linear-gradient(90deg, #166534, #D4AF37, #B91C1C);
-}
-
-.christmas-hero-banner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.9rem 1rem;
-  margin-bottom: 1rem;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(20, 83, 45, 0.24), rgba(212, 175, 55, 0.12));
-  border: 1px solid rgba(212, 175, 55, 0.28);
-  overflow: hidden;
-}
-
-[data-theme="light"] .christmas-hero-banner {
-  background: linear-gradient(135deg, rgba(22, 101, 52, 0.08), rgba(212, 175, 55, 0.12));
-  border-color: rgba(22, 101, 52, 0.2);
-}
-
-.christmas-tree-art {
-  width: 60px;
-  height: 68px;
-  flex-shrink: 0;
-}
-
-.christmas-banner-copy {
-  min-width: 0;
-  flex: 1;
-}
-
-.christmas-eyebrow {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: #EAB308;
-  margin-bottom: 0.2rem;
-}
-
-[data-theme="light"] .christmas-eyebrow {
-  color: #15803D;
-}
-
-.site-notice-christmas .site-notice-title {
-  font-size: 1.2rem;
-  letter-spacing: -0.015em;
-}
-
-.christmas-signature {
-  font-family: var(--font-display);
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-top: 0.15rem;
-}
-
-.btn-christmas {
-  background: linear-gradient(135deg, #15803D, #166534);
-  color: #FFFFFF;
-  border: 2px solid #15803D;
-}
-.btn-christmas:hover,
-.btn-christmas:focus-visible {
-  background: linear-gradient(135deg, #166534, #14532D);
-  border-color: #166534;
-  color: #FFFFFF;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(21, 128, 61, 0.35);
-}
-
-.christmas-sparkle {
-  position: absolute;
-  color: rgba(234, 179, 8, 0.45);
-  font-size: 0.7rem;
-  pointer-events: none;
-}
-.christmas-sparkle-1 { top: 8px; right: 14px; }
-.christmas-sparkle-2 { bottom: 10px; right: 32px; font-size: 0.55rem; opacity: 0.7; }
-
 @media (max-width: 600px) {
   .site-notice-popup {
     right: 0.75rem;
@@ -2472,9 +2326,6 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .christmas-snowfall {
-    display: none !important;
-  }
   .site-notice-popup {
     transition: none !important;
     transform: none !important;
