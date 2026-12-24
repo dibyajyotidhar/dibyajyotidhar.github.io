@@ -2104,3 +2104,380 @@ button {
   .cert-meta-row { gap: 0.6rem; }
 }
 
+/* ─── AALAYA Portfolio Card Layout Helpers (uses home-page theme colors) ─── */
+.project-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.project-badges-row .project-type-badge {
+  margin-bottom: 0;
+}
+.project-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+.project-brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.project-brand-header .project-title {
+  margin-bottom: 0.1rem;
+}
+.project-brand-header .project-subtitle {
+  margin-bottom: 0;
+}
+
+/* ═══════════════════════════════════════════════════════
+   CONTENT STACKING FOR BACKGROUND SNOWFALL
+   Ensures seasonal snowfall stays softly behind all
+   content containers while remaining visible over
+   primary and alternating section backgrounds.
+═══════════════════════════════════════════════════════ */
+.hero-inner,
+.section > .container,
+.project-hero-inner,
+.project-body > .container,
+.next-project-bar > .container,
+.footer > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ═══════════════════════════════════════════════════════
+   CHRISTMAS SNOWFALL (Seasonal — Dec 24–26)
+   Lightweight, GPU-composited, pointer-events: none
+═══════════════════════════════════════════════════════ */
+.christmas-snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  left: var(--snow-x, 50%);
+  width: var(--snow-size, 5px);
+  height: var(--snow-size, 5px);
+  border-radius: 50%;
+  background: rgba(241, 245, 249, 0.82);
+  box-shadow: 0 0 6px rgba(241, 245, 249, 0.35);
+  opacity: var(--snow-opacity, 0.45);
+  will-change: transform;
+  animation:
+    snowfall-drop var(--snow-duration, 13s) linear var(--snow-delay, 0s) infinite;
+}
+
+[data-theme="light"] .snowflake {
+  background: rgba(100, 116, 139, 0.42);
+  box-shadow: 0 0 4px rgba(2, 132, 199, 0.22);
+}
+
+@keyframes snowfall-drop {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  25% {
+    transform: translate3d(var(--snow-drift, 18px), 25vh, 0);
+  }
+  50% {
+    transform: translate3d(calc(var(--snow-drift, 18px) * -0.6), 52vh, 0);
+  }
+  75% {
+    transform: translate3d(calc(var(--snow-drift, 18px) * 0.8), 78vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 18px) * -0.4), 106vh, 0);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   SITE POPUPS (Non-blocking floating notices)
+   1. Phone Number MNP Notice
+   2. Seasonal Christmas Greeting
+═══════════════════════════════════════════════════════ */
+.site-notice-popup {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1500;
+  width: min(430px, calc(100vw - 2rem));
+  max-height: calc(100vh - var(--nav-height) - 2rem);
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), 0 0 32px rgba(0, 0, 0, 0.25);
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+  transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+.site-notice-popup.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.site-notice-accent-bar {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+}
+
+.site-notice-inner {
+  padding: 1.35rem 1.4rem 1.3rem;
+}
+
+.site-notice-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.site-notice-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.site-notice-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--accent-dim);
+  border: 1px solid var(--border-accent);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.site-notice-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.15rem;
+}
+
+.site-notice-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.site-notice-close {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  transition: color var(--transition), background var(--transition);
+}
+.site-notice-close:hover,
+.site-notice-close:focus-visible {
+  color: var(--text-primary);
+  background: var(--accent-dim);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.site-notice-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+
+.site-notice-body p {
+  font-size: 0.855rem;
+  color: var(--text-secondary);
+  line-height: 1.62;
+  margin: 0;
+}
+
+.site-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.site-notice-actions .btn {
+  padding: 0.52rem 0.95rem;
+  font-size: 0.8rem;
+  border-radius: var(--radius-md);
+}
+
+.site-notice-dismiss-link {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition);
+}
+.site-notice-dismiss-link:hover,
+.site-notice-dismiss-link:focus-visible {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ─── Christmas Greeting Variant ─── */
+.site-notice-christmas {
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: var(--shadow-lg), 0 0 36px rgba(212, 175, 55, 0.14);
+}
+
+[data-theme="light"] .site-notice-christmas {
+  border-color: rgba(22, 101, 52, 0.35);
+  box-shadow: var(--shadow-lg), 0 8px 30px rgba(22, 101, 52, 0.12);
+}
+
+.site-notice-christmas .site-notice-accent-bar {
+  background: linear-gradient(90deg, #166534, #D4AF37, #B91C1C);
+}
+
+.christmas-hero-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(20, 83, 45, 0.24), rgba(212, 175, 55, 0.12));
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  overflow: hidden;
+}
+
+[data-theme="light"] .christmas-hero-banner {
+  background: linear-gradient(135deg, rgba(22, 101, 52, 0.08), rgba(212, 175, 55, 0.12));
+  border-color: rgba(22, 101, 52, 0.2);
+}
+
+.christmas-tree-art {
+  width: 60px;
+  height: 68px;
+  flex-shrink: 0;
+}
+
+.christmas-banner-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.christmas-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #EAB308;
+  margin-bottom: 0.2rem;
+}
+
+[data-theme="light"] .christmas-eyebrow {
+  color: #15803D;
+}
+
+.site-notice-christmas .site-notice-title {
+  font-size: 1.2rem;
+  letter-spacing: -0.015em;
+}
+
+.christmas-signature {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 0.15rem;
+}
+
+.btn-christmas {
+  background: linear-gradient(135deg, #15803D, #166534);
+  color: #FFFFFF;
+  border: 2px solid #15803D;
+}
+.btn-christmas:hover,
+.btn-christmas:focus-visible {
+  background: linear-gradient(135deg, #166534, #14532D);
+  border-color: #166534;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(21, 128, 61, 0.35);
+}
+
+.christmas-sparkle {
+  position: absolute;
+  color: rgba(234, 179, 8, 0.45);
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+.christmas-sparkle-1 { top: 8px; right: 14px; }
+.christmas-sparkle-2 { bottom: 10px; right: 32px; font-size: 0.55rem; opacity: 0.7; }
+
+@media (max-width: 600px) {
+  .site-notice-popup {
+    right: 0.75rem;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+    max-height: calc(100vh - var(--nav-height) - 1.5rem);
+  }
+  .site-notice-inner {
+    padding: 1.15rem 1.1rem 1.1rem;
+  }
+  .site-notice-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .site-notice-actions .btn {
+    justify-content: center;
+  }
+  .site-notice-dismiss-link {
+    margin-left: 0;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snowfall {
+    display: none !important;
+  }
+  .site-notice-popup {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+

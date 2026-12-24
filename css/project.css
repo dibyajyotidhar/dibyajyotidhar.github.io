@@ -533,3 +533,831 @@
   .approach-step::before { left: -1rem; }
   .approach-steps::before { left: 0; }
 }
+
+/* ═══════════════════════════════════════════════════════
+   AALAYA CASE STUDY — Layout extensions
+   Preserves the portfolio's exact home-page theme & colors.
+   Official AALAYA palette (#142B45, #159A83, #F5F7FA) is
+   showcased inside the brand mark, swatches, and previews.
+═══════════════════════════════════════════════════════ */
+.aalaya-hero .project-hero-inner {
+  max-width: 920px;
+}
+
+.aalaya-hero-lockup {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.aalaya-hero-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-md);
+}
+
+.aalaya-hero-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.aalaya-hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.aalaya-version-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid var(--border-accent);
+}
+
+.aalaya-category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.aalaya-hero .project-hero-title {
+  margin-bottom: 0;
+  letter-spacing: -0.025em;
+}
+
+.aalaya-hero .project-hero-sub {
+  margin-bottom: 0.9rem;
+}
+
+.aalaya-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.aalaya-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.aalaya-status-released {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--accent-green);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.aalaya-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--accent-green);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+  flex-shrink: 0;
+}
+
+.aalaya-status-dev {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--accent-amber);
+  border: 1px dashed rgba(245, 158, 11, 0.4);
+}
+
+/* Overview callout */
+.aalaya-lead-card {
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-accent);
+  border-left: 4px solid var(--accent);
+  margin-bottom: 1.25rem;
+}
+
+.aalaya-lead-card p {
+  color: var(--text-primary) !important;
+  font-family: var(--font-display);
+  font-size: 1.05rem !important;
+  font-weight: 500;
+  line-height: 1.65 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Editions Comparison Grid */
+.aalaya-editions-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.aalaya-edition-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.aalaya-edition-offline {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.aalaya-edition-online {
+  border-style: dashed;
+  border-color: rgba(245, 158, 11, 0.38);
+  background: var(--bg-secondary);
+}
+
+.aalaya-edition-head {
+  padding: 1.2rem 1.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.aalaya-edition-offline .aalaya-edition-head {
+  background: var(--accent-dim);
+  border-bottom-color: var(--border-accent);
+}
+
+.aalaya-edition-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+}
+
+.aalaya-edition-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.aalaya-edition-head h3 i {
+  color: var(--accent);
+}
+
+.aalaya-edition-online .aalaya-edition-head h3 i {
+  color: var(--accent-amber);
+}
+
+.aalaya-edition-sub {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 0 !important;
+  line-height: 1.5 !important;
+}
+
+.aalaya-pill-released {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--accent-green);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  letter-spacing: 0.03em;
+}
+
+.aalaya-pill-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--accent-amber);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  letter-spacing: 0.03em;
+}
+
+.aalaya-edition-body {
+  padding: 1.25rem 1.35rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.aalaya-check-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem 0.85rem;
+}
+
+.aalaya-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.aalaya-check-list li i {
+  color: var(--accent-green);
+  font-size: 0.72rem;
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.aalaya-coming-soon-banner {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  color: var(--accent-amber);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.aalaya-online-note {
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-top: auto;
+}
+
+.aalaya-online-note strong {
+  color: var(--text-primary);
+}
+
+/* Visual Showcase: Brand Identity & Application Themes */
+.aalaya-showcase-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.aalaya-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.aalaya-theme-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.aalaya-theme-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+}
+
+.aalaya-window-preview {
+  height: 126px;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+
+.aalaya-win-dots {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+
+.aalaya-win-title {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.aalaya-win-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.aalaya-win-controls span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  opacity: 0.65;
+}
+
+.aalaya-win-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0.45rem;
+}
+
+.aalaya-win-sidebar {
+  border-radius: 6px;
+  padding: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.aalaya-win-sidebar span {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.aalaya-win-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.aalaya-win-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+}
+
+.aalaya-win-cards span {
+  height: 22px;
+  border-radius: 5px;
+}
+
+.aalaya-win-panel {
+  flex: 1;
+  border-radius: 6px;
+}
+
+/* Dark Obsidian preview (AALAYA app theme showcase) */
+.preview-obsidian {
+  background: #0D1520;
+  color: #F5F7FA;
+}
+.preview-obsidian .aalaya-win-controls span { background: #64748B; }
+.preview-obsidian .aalaya-win-sidebar { background: #142B45; }
+.preview-obsidian .aalaya-win-sidebar span:first-child { background: #159A83; }
+.preview-obsidian .aalaya-win-sidebar span:not(:first-child) { background: rgba(245, 247, 250, 0.2); }
+.preview-obsidian .aalaya-win-cards span { background: #162233; border: 1px solid rgba(21, 154, 131, 0.3); }
+.preview-obsidian .aalaya-win-cards span:first-child { background: rgba(21, 154, 131, 0.22); }
+.preview-obsidian .aalaya-win-panel { background: #131D2C; border: 1px solid rgba(245, 247, 250, 0.08); }
+
+/* Light Porcelain preview (AALAYA app theme showcase) */
+.preview-porcelain {
+  background: #F5F7FA;
+  color: #142B45;
+}
+.preview-porcelain .aalaya-win-controls span { background: #94A3B8; }
+.preview-porcelain .aalaya-win-sidebar { background: #142B45; }
+.preview-porcelain .aalaya-win-sidebar span:first-child { background: #159A83; }
+.preview-porcelain .aalaya-win-sidebar span:not(:first-child) { background: rgba(245, 247, 250, 0.25); }
+.preview-porcelain .aalaya-win-cards span { background: #FFFFFF; border: 1px solid rgba(20, 43, 69, 0.12); }
+.preview-porcelain .aalaya-win-cards span:first-child { background: rgba(21, 154, 131, 0.15); border-color: rgba(21, 154, 131, 0.35); }
+.preview-porcelain .aalaya-win-panel { background: #FFFFFF; border: 1px solid rgba(20, 43, 69, 0.1); }
+
+/* System Default split preview (AALAYA app theme showcase) */
+.preview-system {
+  background: linear-gradient(120deg, #0D1520 50%, #F5F7FA 50%);
+  color: #F5F7FA;
+}
+.preview-system .aalaya-win-title {
+  background: rgba(20, 43, 69, 0.85);
+  color: #F5F7FA;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+.preview-system .aalaya-win-controls span { background: #142B45; }
+.preview-system .aalaya-win-sidebar { background: #142B45; }
+.preview-system .aalaya-win-sidebar span:first-child { background: #159A83; }
+.preview-system .aalaya-win-sidebar span:not(:first-child) { background: rgba(245, 247, 250, 0.22); }
+.preview-system .aalaya-win-cards span { background: rgba(21, 154, 131, 0.22); border: 1px solid rgba(21, 154, 131, 0.4); }
+.preview-system .aalaya-win-panel {
+  background: linear-gradient(120deg, rgba(19, 29, 44, 0.92) 48%, rgba(255, 255, 255, 0.94) 52%);
+  border: 1px solid rgba(21, 154, 131, 0.3);
+}
+
+.aalaya-theme-meta {
+  padding: 0.9rem 1rem;
+}
+
+.aalaya-theme-meta h3 {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.aalaya-theme-meta p {
+  font-size: 0.78rem !important;
+  color: var(--text-secondary);
+  line-height: 1.5 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Brand Color Swatches Bar */
+.aalaya-palette-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.aalaya-swatch {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.aalaya-swatch-chip {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.aalaya-swatch-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.aalaya-swatch-hex {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Feature Category Cards (7 categories) */
+.aalaya-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.aalaya-feature-card {
+  padding: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.aalaya-feature-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-md);
+}
+.aalaya-feature-card-wide {
+  grid-column: 1 / -1;
+}
+
+.aalaya-feature-card h3 {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.65rem;
+}
+
+.aalaya-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.aalaya-feature-card-wide .aalaya-feature-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem 1.25rem;
+}
+
+.aalaya-feature-list li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.aalaya-feature-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+
+/* Technology Stack Grid */
+.aalaya-stack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.aalaya-stack-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition);
+}
+.aalaya-stack-item:hover {
+  border-color: var(--border-accent);
+}
+
+.aalaya-stack-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid var(--border-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.aalaya-stack-info h3 {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.aalaya-stack-info p {
+  font-size: 0.8rem !important;
+  color: var(--text-secondary);
+  line-height: 1.5 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Evolution Banner (JavaFX -> Rust & Tauri) */
+.aalaya-evolution-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  margin-bottom: 1.75rem;
+}
+
+.aalaya-evo-stage {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+}
+
+.aalaya-evo-current {
+  background: var(--accent-dim);
+  border-color: var(--border-accent);
+}
+
+.aalaya-evo-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.aalaya-evo-current .aalaya-evo-label {
+  color: var(--accent);
+}
+
+.aalaya-evo-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.aalaya-evo-desc {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.aalaya-evo-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 1px solid var(--border-accent);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Security Spotlight Panel */
+.aalaya-security-panel {
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-accent);
+}
+
+.aalaya-security-intro {
+  color: var(--text-secondary) !important;
+  margin-bottom: 1.25rem !important;
+}
+
+.aalaya-security-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.aalaya-security-item {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+}
+
+.aalaya-security-item-wide {
+  grid-column: 1 / -1;
+}
+
+.aalaya-security-item h3 {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.aalaya-security-item h3 i {
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.aalaya-security-item p {
+  font-size: 0.82rem !important;
+  color: var(--text-secondary) !important;
+  line-height: 1.55 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Final Summary Card */
+.aalaya-summary-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-accent);
+  border-left: 4px solid var(--accent);
+}
+
+/* Sidebar KV List */
+.aalaya-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.aalaya-kv-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.aalaya-kv-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.aalaya-kv-key {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.aalaya-kv-val {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: right;
+}
+
+.aalaya-kv-released {
+  color: var(--accent-green);
+}
+
+.aalaya-kv-dev {
+  color: var(--accent-amber);
+}
+
+/* Responsive AALAYA Extensions */
+@media (max-width: 900px) {
+  .aalaya-editions-grid {
+    grid-template-columns: 1fr;
+  }
+  .aalaya-theme-grid,
+  .aalaya-palette-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .aalaya-feature-grid,
+  .aalaya-feature-card-wide .aalaya-feature-list,
+  .aalaya-stack-grid,
+  .aalaya-security-grid,
+  .aalaya-check-list {
+    grid-template-columns: 1fr;
+  }
+  .aalaya-evolution-bar {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .aalaya-evo-arrow {
+    margin: 0 auto;
+    transform: rotate(90deg);
+  }
+  .aalaya-hero-logo {
+    width: 58px;
+    height: 58px;
+  }
+}

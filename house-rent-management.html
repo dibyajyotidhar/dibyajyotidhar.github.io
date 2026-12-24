@@ -3,8 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>House Rent Management System — Dibya Jyoti Dhar</title>
-  <meta name="description" content="A full JavaFX desktop application for rental property management — tenant records, rent collection, PDF receipts, repair tracking, and installer packaging." />
+  <title>AALAYA — House Rent &amp; Property Management Software | Dibya Jyoti Dhar</title>
+  <meta name="description" content="AALAYA is a modern Windows desktop property management application for landlords and property managers. Manage properties, tenants, rent, payments, maintenance, and financial reports offline." />
+  <meta name="author" content="Dibya Jyoti Dhar" />
+  <link rel="canonical" href="https://dibya.tech/house-rent-management.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="AALAYA — House Rent &amp; Property Management Software | Dibya Jyoti Dhar" />
+  <meta property="og:description" content="AALAYA is a modern Windows desktop property management application for landlords and property managers. Manage properties, tenants, rent, payments, maintenance, and financial reports offline." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dibya.tech/house-rent-management.html" />
+  <meta property="og:image" content="https://dibyajyotidhar.github.io/images/My_logo.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AALAYA — House Rent &amp; Property Management Software | Dibya Jyoti Dhar" />
+  <meta name="twitter:description" content="AALAYA v4.0.0 is an offline Windows desktop property management application built with Rust, Tauri, React, TypeScript, and SQLite/SQLCipher." />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "AALAYA",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "House Rent & Property Management Software",
+      "softwareVersion": "4.0.0",
+      "operatingSystem": "Windows",
+      "description": "AALAYA is a modern Windows desktop property management application for landlords and property managers. Manage properties, tenants, rent, payments, maintenance, and financial reports offline.",
+      "author": {
+        "@type": "Person",
+        "name": "Dibya Jyoti Dhar",
+        "url": "https://dibya.tech/"
+      }
+    }
+  </script>
+
   <link rel="icon" type="image/svg+xml" href="/images/favicons/favicon.svg?v=2" />
   <link rel="icon" type="image/png" sizes="48x48" href="/images/favicons/favicon-48x48.png?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicons/favicon-32x32.png?v=2" />
@@ -54,39 +88,71 @@
 
   <main id="main">
 
-    <!-- PROJECT HERO -->
-    <section class="project-hero">
+    <!-- 1. AALAYA HERO SECTION -->
+    <section class="project-hero aalaya-hero" aria-labelledby="aalaya-hero-heading">
       <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
       <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
       <div class="container">
         <div class="project-hero-inner">
           <a href="index.html#projects" class="back-link">
-            <i class="fa-solid fa-arrow-left"></i> Back to Projects
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Projects
           </a>
-          <div class="project-hero-badge badge-dev">
-            <i class="fa-solid fa-desktop"></i> Personal Project
+
+          <div class="aalaya-hero-lockup">
+            <img
+              src="images/aalaya-logo.svg"
+              alt="AALAYA brand logo — geometric architectural emblem in Midnight Navy and Emerald Teal"
+              class="aalaya-hero-logo"
+              width="72"
+              height="72"
+            />
+            <div class="aalaya-hero-titles">
+              <div class="aalaya-hero-kicker">
+                <span class="aalaya-version-pill">
+                  <i class="fa-solid fa-tag" aria-hidden="true"></i> Version 4.0.0
+                </span>
+                <span class="aalaya-category-pill">
+                  <i class="fa-solid fa-building-user" aria-hidden="true"></i> House Rent &amp; Property Management Software
+                </span>
+              </div>
+              <h1 id="aalaya-hero-heading" class="project-hero-title">AALAYA</h1>
+            </div>
           </div>
-          <h1 class="project-hero-title">House Rent Management System</h1>
-          <p class="project-hero-sub">JavaFX Desktop Application — Built End-to-End for a Real User</p>
+
+          <p class="project-hero-sub">Modern Offline Windows Desktop Application · Built with Rust, Tauri, React &amp; SQLCipher</p>
+
           <p class="project-hero-desc">
-            A complete offline Windows desktop application for rental property management. Built from real-world requirements, covering tenants, flats, monthly rent collection, PDF receipt generation, repair logs, audit trails, and full installer packaging — demonstrating both development depth and QA mindset.
+            AALAYA is a modern property and house rent management application designed to simplify the everyday responsibilities of landlords and property managers — bringing properties, apartments, tenants, rent collection, payments, finances, maintenance, and reporting into one centralized desktop workspace.
           </p>
+
+          <div class="aalaya-status-strip" role="list" aria-label="Product release status">
+            <div class="aalaya-status-badge aalaya-status-released" role="listitem">
+              <span class="aalaya-status-dot" aria-hidden="true"></span>
+              <span>Offline Version (Windows): Released — v4.0.0</span>
+            </div>
+            <div class="aalaya-status-badge aalaya-status-dev" role="listitem">
+              <i class="fa-solid fa-hammer" aria-hidden="true"></i>
+              <span>Online Version (Web): Coming Soon — Under Development</span>
+            </div>
+          </div>
+
           <div class="project-meta-row">
             <div class="project-meta-item">
-              <i class="fa-solid fa-code" aria-hidden="true"></i>
-              <span>JavaFX + SQLite</span>
+              <i class="fa-solid fa-user-pen" aria-hidden="true"></i>
+              <span>Developer: Dibya Jyoti Dhar</span>
             </div>
             <div class="project-meta-item">
-              <i class="fa-solid fa-desktop" aria-hidden="true"></i>
-              <span>Windows Desktop App</span>
+              <i class="fa-brands fa-windows" aria-hidden="true"></i>
+              <span>Windows Desktop</span>
             </div>
             <div class="project-meta-item">
-              <i class="fa-solid fa-user-gear" aria-hidden="true"></i>
-              <span>Personal Project</span>
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <span>Encrypted Local Storage</span>
             </div>
             <div class="project-meta-item">
-              <i class="fa-solid fa-box" aria-hidden="true"></i>
-              <span>Installer Packaged</span>
+              <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+              <span>Release v4.0.0</span>
             </div>
           </div>
         </div>
@@ -101,194 +167,619 @@
           <!-- MAIN CONTENT -->
           <div class="project-main">
 
-            <!-- Overview -->
-            <section class="project-section reveal-up" aria-labelledby="hrm-overview-heading">
-              <h2 id="hrm-overview-heading" class="project-section-title">
-                <i class="fa-solid fa-circle-info" aria-hidden="true"></i> Project Overview
+            <!-- 2. PRODUCT OVERVIEW -->
+            <section class="project-section reveal-up" aria-labelledby="aalaya-overview-heading">
+              <h2 id="aalaya-overview-heading" class="project-section-title">
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i> Product Overview
               </h2>
+              <div class="aalaya-lead-card">
+                <p>
+                  AALAYA is a modern property and house rent management application designed to simplify the everyday responsibilities of landlords and property managers.
+                </p>
+              </div>
               <p>
-                This project was built to solve a real problem: a family property owner managing multiple flats needed a simple, offline-capable tool to replace their manual spreadsheet-based records. There was no internet requirement, no cloud dependency — just a reliable desktop app that works every time.
+                It provides a centralized solution for managing properties, apartments, tenants, rent collection, payments, finances, maintenance, and reports.
               </p>
               <p>
-                Building this end-to-end — from requirements gathering through to a packaged Windows installer — gave me direct experience with the full software development lifecycle. As a QA engineer, this project sharpened my understanding of how software is built, which makes me a more effective tester when evaluating requirements, edge cases, and failure modes.
+                Originally developed as a JavaFX application, the project underwent a substantial modernization and architectural migration to Rust and Tauri, resulting in <strong>AALAYA v4.0.0</strong>.
+              </p>
+              <p>
+                The offline Windows edition operates locally without requiring an internet connection or cloud subscription. An online edition is currently under development to extend property management capabilities into a web-based environment.
               </p>
             </section>
 
-            <!-- Features -->
-            <section class="project-section reveal-up" aria-labelledby="features-heading">
-              <h2 id="features-heading" class="project-section-title">
-                <i class="fa-solid fa-cubes" aria-hidden="true"></i> Features Built
+            <!-- 3. OFFLINE RELEASED / ONLINE UNDER DEVELOPMENT -->
+            <section class="project-section reveal-up" aria-labelledby="editions-heading">
+              <h2 id="editions-heading" class="project-section-title">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Product Editions &amp; Release Status
               </h2>
-              <div class="responsibility-grid">
-                <div class="responsibility-card">
-                  <div class="resp-icon"><i class="fa-solid fa-building"></i></div>
-                  <h3>Flat Management</h3>
-                  <p>Add, edit, and deactivate flats. Track flat numbers, floor, type, monthly rent, status (occupied/vacant), and associated amenities.</p>
+
+              <div class="aalaya-editions-grid">
+
+                <!-- Offline Version — Released -->
+                <article class="aalaya-edition-card aalaya-edition-offline" aria-labelledby="offline-edition-title">
+                  <div class="aalaya-edition-head">
+                    <div class="aalaya-edition-head-top">
+                      <h3 id="offline-edition-title">
+                        <i class="fa-brands fa-windows" aria-hidden="true"></i> Offline Version
+                      </h3>
+                      <span class="aalaya-pill-released">
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Released · v4.0.0
+                      </span>
+                    </div>
+                    <p class="aalaya-edition-sub">
+                      Currently available native Windows desktop edition operating locally with zero internet or cloud subscription requirements.
+                    </p>
+                  </div>
+                  <div class="aalaya-edition-body">
+                    <ul class="aalaya-check-list">
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Native Windows desktop application</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Fully offline operation</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Local encrypted database storage</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Property and apartment management</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Tenant and tenancy management</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Rent collection and payment tracking</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Paid, partially paid, overdue &amp; outstanding records</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Security deposit management</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Income and expense tracking</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Repair and maintenance management</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Financial dashboards and charts</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>PDF reports and rent receipts</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Excel exports</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Move-out settlement calculations</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Audit logs</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Portable encrypted backup and restoration</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Recovery and emergency key functionality</span></li>
+                      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>System Default, Dark Obsidian &amp; Light Porcelain themes</span></li>
+                    </ul>
+                  </div>
+                </article>
+
+                <!-- Online Version — Under Development -->
+                <article class="aalaya-edition-card aalaya-edition-online" aria-labelledby="online-edition-title">
+                  <div class="aalaya-edition-head">
+                    <div class="aalaya-edition-head-top">
+                      <h3 id="online-edition-title">
+                        <i class="fa-solid fa-globe" aria-hidden="true"></i> Online Version
+                      </h3>
+                      <span class="aalaya-pill-soon">
+                        <i class="fa-solid fa-clock" aria-hidden="true"></i> Under Development
+                      </span>
+                    </div>
+                    <p class="aalaya-edition-sub">
+                      Planned web-based platform extending AALAYA beyond the local desktop.
+                    </p>
+                  </div>
+                  <div class="aalaya-edition-body">
+                    <div class="aalaya-coming-soon-banner" role="status">
+                      <i class="fa-solid fa-helmet-safety" aria-hidden="true"></i>
+                      <span>Coming Soon — Currently Under Development</span>
+                    </div>
+                    <p>
+                      The online edition of AALAYA is currently under development. It is being designed to extend property management capabilities into a web-based environment.
+                    </p>
+                    <p>
+                      It is not yet released or publicly accessible. Currently, <strong>AALAYA v4.0.0 Offline (Windows Desktop)</strong> is the official released product.
+                    </p>
+                    <div class="aalaya-online-note">
+                      <strong>Current Availability:</strong> In active development — no public web access or release date announced yet.
+                    </div>
+                  </div>
+                </article>
+
+              </div>
+            </section>
+
+            <!-- 4. VISUAL SHOWCASE: DESKTOP THEMES & BRAND IDENTITY -->
+            <section class="project-section reveal-up" aria-labelledby="showcase-heading">
+              <h2 id="showcase-heading" class="project-section-title">
+                <i class="fa-solid fa-palette" aria-hidden="true"></i> Interface Design, Themes &amp; Brand Identity
+              </h2>
+              <p>
+                AALAYA v4.0.0 introduces a cohesive visual identity anchored in Midnight Navy, Emerald Teal, and Cloud White, paired with a resizable desktop window that remembers window state and supports three built-in interface themes.
+              </p>
+
+              <div class="aalaya-showcase-wrap">
+                <div class="aalaya-theme-grid" aria-label="AALAYA application theme previews">
+                  <!-- Dark Obsidian -->
+                  <div class="aalaya-theme-card">
+                    <div class="aalaya-window-preview preview-obsidian" aria-hidden="true">
+                      <div class="aalaya-win-dots">
+                        <span class="aalaya-win-title">AALAYA v4.0.0</span>
+                        <div class="aalaya-win-controls"><span></span><span></span><span></span></div>
+                      </div>
+                      <div class="aalaya-win-layout">
+                        <div class="aalaya-win-sidebar"><span></span><span></span><span></span><span></span></div>
+                        <div class="aalaya-win-main">
+                          <div class="aalaya-win-cards"><span></span><span></span><span></span></div>
+                          <div class="aalaya-win-panel"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="aalaya-theme-meta">
+                      <h3>Dark Obsidian</h3>
+                      <p>Low-glare dark desktop workspace tuned for extended property and financial record review.</p>
+                    </div>
+                  </div>
+
+                  <!-- Light Porcelain -->
+                  <div class="aalaya-theme-card">
+                    <div class="aalaya-window-preview preview-porcelain" aria-hidden="true">
+                      <div class="aalaya-win-dots">
+                        <span class="aalaya-win-title">AALAYA v4.0.0</span>
+                        <div class="aalaya-win-controls"><span></span><span></span><span></span></div>
+                      </div>
+                      <div class="aalaya-win-layout">
+                        <div class="aalaya-win-sidebar"><span></span><span></span><span></span><span></span></div>
+                        <div class="aalaya-win-main">
+                          <div class="aalaya-win-cards"><span></span><span></span><span></span></div>
+                          <div class="aalaya-win-panel"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="aalaya-theme-meta">
+                      <h3>Light Porcelain</h3>
+                      <p>High-clarity daylight interface pairing Cloud White surfaces with Midnight Navy structure.</p>
+                    </div>
+                  </div>
+
+                  <!-- System Default -->
+                  <div class="aalaya-theme-card">
+                    <div class="aalaya-window-preview preview-system" aria-hidden="true">
+                      <div class="aalaya-win-dots">
+                        <span class="aalaya-win-title">AALAYA v4.0.0</span>
+                        <div class="aalaya-win-controls"><span></span><span></span><span></span></div>
+                      </div>
+                      <div class="aalaya-win-layout">
+                        <div class="aalaya-win-sidebar"><span></span><span></span><span></span><span></span></div>
+                        <div class="aalaya-win-main">
+                          <div class="aalaya-win-cards"><span></span><span></span><span></span></div>
+                          <div class="aalaya-win-panel"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="aalaya-theme-meta">
+                      <h3>System Default</h3>
+                      <p>Automatically adapts to the user's Windows system appearance setting on launch and switch.</p>
+                    </div>
+                  </div>
                 </div>
-                <div class="responsibility-card">
-                  <div class="resp-icon"><i class="fa-solid fa-users"></i></div>
-                  <h3>Tenant Management</h3>
-                  <p>Full tenant profiles: NID number, contact, emergency contact, move-in date, advance/deposit amounts, and tenancy documents reference.</p>
-                </div>
-                <div class="responsibility-card">
-                  <div class="resp-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
-                  <h3>Rent Collection</h3>
-                  <p>Monthly rent recording with due date, payment date, amount paid, outstanding balance, and payment method (cash/bKash/bank).</p>
-                </div>
-                <div class="responsibility-card">
-                  <div class="resp-icon"><i class="fa-solid fa-file-pdf"></i></div>
-                  <h3>PDF Receipt Generation</h3>
-                  <p>Automated A5/A4 rent receipts generated using Apache PDFBox — formatted, printable, with landlord name, tenant details, and payment breakdown.</p>
-                </div>
-                <div class="responsibility-card">
-                  <div class="resp-icon"><i class="fa-solid fa-wrench"></i></div>
-                  <h3>Repair &amp; Maintenance Log</h3>
-                  <p>Track repair requests by flat — description, date reported, contractor, cost, status (pending/in-progress/resolved) with photo attachment support.</p>
-                </div>
-                <div class="responsibility-card">
-                  <div class="resp-icon"><i class="fa-solid fa-file-arrow-down"></i></div>
-                  <h3>Move-out Settlement</h3>
-                  <p>Calculate final settlement on tenant departure: outstanding rent, advance deductions, utility dues, and damage charges with PDF summary.</p>
-                </div>
-                <div class="responsibility-card">
-                  <div class="resp-icon"><i class="fa-solid fa-table"></i></div>
-                  <h3>Excel Export</h3>
-                  <p>Export tenant and payment records to Excel sheets using Apache POI — monthly summaries and full history exports for external record keeping.</p>
-                </div>
-                <div class="responsibility-card">
-                  <div class="resp-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
-                  <h3>Audit Log &amp; Backup</h3>
-                  <p>Every data modification is time-stamped in an audit log. One-click SQLite database backup to a chosen directory with date-stamped filename.</p>
+
+                <div class="aalaya-palette-bar" aria-label="Official AALAYA brand color palette">
+                  <div class="aalaya-swatch">
+                    <span class="aalaya-swatch-chip" style="background:#142B45" aria-hidden="true"></span>
+                    <div>
+                      <span class="aalaya-swatch-name">Midnight Navy</span>
+                      <span class="aalaya-swatch-hex">#142B45</span>
+                    </div>
+                  </div>
+                  <div class="aalaya-swatch">
+                    <span class="aalaya-swatch-chip" style="background:#159A83" aria-hidden="true"></span>
+                    <div>
+                      <span class="aalaya-swatch-name">Emerald Teal</span>
+                      <span class="aalaya-swatch-hex">#159A83</span>
+                    </div>
+                  </div>
+                  <div class="aalaya-swatch">
+                    <span class="aalaya-swatch-chip" style="background:#F5F7FA" aria-hidden="true"></span>
+                    <div>
+                      <span class="aalaya-swatch-name">Cloud White</span>
+                      <span class="aalaya-swatch-hex">#F5F7FA</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </section>
 
-            <!-- Tech decisions -->
-            <section class="project-section reveal-up" aria-labelledby="tech-heading">
-              <h2 id="tech-heading" class="project-section-title">
-                <i class="fa-solid fa-microchip" aria-hidden="true"></i> Technical Decisions
+            <!-- 5. PRODUCT FEATURES & CAPABILITIES -->
+            <section class="project-section reveal-up" aria-labelledby="features-heading">
+              <h2 id="features-heading" class="project-section-title">
+                <i class="fa-solid fa-cubes" aria-hidden="true"></i> Product Features &amp; Capabilities
               </h2>
+              <p>
+                AALAYA v4.0.0 organizes rental administration into focused operational modules built around real landlord and property management workflows.
+              </p>
+
+              <div class="aalaya-feature-grid">
+
+                <!-- Property Management -->
+                <article class="aalaya-feature-card">
+                  <div class="resp-icon"><i class="fa-solid fa-building" aria-hidden="true"></i></div>
+                  <h3>Property Management</h3>
+                  <ul class="aalaya-feature-list">
+                    <li>Manage multiple residential properties</li>
+                    <li>Organize apartments and units</li>
+                    <li>Track occupancy and availability</li>
+                  </ul>
+                </article>
+
+                <!-- Tenant Management -->
+                <article class="aalaya-feature-card">
+                  <div class="resp-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
+                  <h3>Tenant Management</h3>
+                  <ul class="aalaya-feature-list">
+                    <li>Maintain tenant profiles and contact information</li>
+                    <li>Track tenancy periods and associated apartments</li>
+                    <li>Manage deposits and tenant records</li>
+                  </ul>
+                </article>
+
+                <!-- Rent and Payments -->
+                <article class="aalaya-feature-card">
+                  <div class="resp-icon"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i></div>
+                  <h3>Rent and Payments</h3>
+                  <ul class="aalaya-feature-list">
+                    <li>Record monthly rent payments</li>
+                    <li>Track paid, partially paid, overdue, and outstanding amounts</li>
+                    <li>Generate professional rent receipts</li>
+                    <li>Maintain historical payment records</li>
+                  </ul>
+                </article>
+
+                <!-- Financial Management -->
+                <article class="aalaya-feature-card">
+                  <div class="resp-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div>
+                  <h3>Financial Management</h3>
+                  <ul class="aalaya-feature-list">
+                    <li>Dashboard with financial summaries</li>
+                    <li>Income and expense tracking</li>
+                    <li>Repair and maintenance cost monitoring</li>
+                    <li>Financial reports and visual charts</li>
+                  </ul>
+                </article>
+
+                <!-- Reports and Exports -->
+                <article class="aalaya-feature-card">
+                  <div class="resp-icon"><i class="fa-solid fa-file-export" aria-hidden="true"></i></div>
+                  <h3>Reports and Exports</h3>
+                  <ul class="aalaya-feature-list">
+                    <li>Professional PDF reports</li>
+                    <li>Rent receipts and settlement statements</li>
+                    <li>Excel exports</li>
+                    <li>Historical financial records</li>
+                  </ul>
+                </article>
+
+                <!-- User Experience -->
+                <article class="aalaya-feature-card">
+                  <div class="resp-icon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
+                  <h3>User Experience</h3>
+                  <ul class="aalaya-feature-list">
+                    <li>Modern desktop interface</li>
+                    <li>Dark Obsidian and Light Porcelain themes</li>
+                    <li>System theme support</li>
+                    <li>Resizable application window with remembered window state</li>
+                  </ul>
+                </article>
+
+                <!-- Security and Data Protection (Overview card) -->
+                <article class="aalaya-feature-card aalaya-feature-card-wide">
+                  <div class="resp-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
+                  <h3>Security and Data Protection</h3>
+                  <ul class="aalaya-feature-list">
+                    <li>Local encrypted database storage</li>
+                    <li>Secure application authentication</li>
+                    <li>Audit logging</li>
+                    <li>Portable encrypted backup and restoration</li>
+                    <li>Recovery and emergency key mechanisms</li>
+                  </ul>
+                </article>
+
+              </div>
+            </section>
+
+            <!-- 6. TECHNOLOGY STACK -->
+            <section class="project-section reveal-up" aria-labelledby="stack-heading">
+              <h2 id="stack-heading" class="project-section-title">
+                <i class="fa-solid fa-microchip" aria-hidden="true"></i> Current Technology Stack
+              </h2>
+              <p>
+                AALAYA v4.0.0 is built on a modern Rust and Tauri desktop stack that pairs native system performance and strong encryption with a responsive, type-safe web UI layer.
+              </p>
+
+              <div class="aalaya-stack-grid">
+                <div class="aalaya-stack-item">
+                  <div class="aalaya-stack-badge" aria-hidden="true">RS</div>
+                  <div class="aalaya-stack-info">
+                    <h3>Rust</h3>
+                    <p>Core desktop backend handling business logic, financial calculations, encryption, and file operations safely.</p>
+                  </div>
+                </div>
+                <div class="aalaya-stack-item">
+                  <div class="aalaya-stack-badge" aria-hidden="true">TR</div>
+                  <div class="aalaya-stack-info">
+                    <h3>Tauri</h3>
+                    <p>Lightweight native Windows desktop framework providing secure IPC, window state persistence, and OS integration.</p>
+                  </div>
+                </div>
+                <div class="aalaya-stack-item">
+                  <div class="aalaya-stack-badge" aria-hidden="true">RC</div>
+                  <div class="aalaya-stack-info">
+                    <h3>React</h3>
+                    <p>Modular component architecture powering dashboards, forms, tables, and interactive workflows.</p>
+                  </div>
+                </div>
+                <div class="aalaya-stack-item">
+                  <div class="aalaya-stack-badge" aria-hidden="true">TS</div>
+                  <div class="aalaya-stack-info">
+                    <h3>TypeScript</h3>
+                    <p>Strict static typing across UI state, domain models, and frontend-to-backend command contracts.</p>
+                  </div>
+                </div>
+                <div class="aalaya-stack-item">
+                  <div class="aalaya-stack-badge" aria-hidden="true">DB</div>
+                  <div class="aalaya-stack-info">
+                    <h3>SQLite / SQLCipher</h3>
+                    <p>Embedded relational database with transparent local encryption protecting all property and financial records.</p>
+                  </div>
+                </div>
+                <div class="aalaya-stack-item">
+                  <div class="aalaya-stack-badge" aria-hidden="true">HTML</div>
+                  <div class="aalaya-stack-info">
+                    <h3>HTML</h3>
+                    <p>Semantic document structure supporting clear layout hierarchy, form usability, and printable document views.</p>
+                  </div>
+                </div>
+                <div class="aalaya-stack-item">
+                  <div class="aalaya-stack-badge" aria-hidden="true">CSS</div>
+                  <div class="aalaya-stack-info">
+                    <h3>CSS</h3>
+                    <p>Design tokens and layout styling enabling responsive desktop views and System, Dark Obsidian, and Light Porcelain themes.</p>
+                  </div>
+                </div>
+                <div class="aalaya-stack-item">
+                  <div class="aalaya-stack-badge" aria-hidden="true">JS</div>
+                  <div class="aalaya-stack-info">
+                    <h3>JavaScript</h3>
+                    <p>Frontend runtime ecosystem, build tooling, and interactive browser-layer capabilities within the desktop shell.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 7. ARCHITECTURE & DEVELOPMENT JOURNEY -->
+            <section class="project-section reveal-up" aria-labelledby="journey-heading">
+              <h2 id="journey-heading" class="project-section-title">
+                <i class="fa-solid fa-route" aria-hidden="true"></i> Architecture &amp; Development Journey
+              </h2>
+
+              <div class="aalaya-evolution-bar" aria-label="Architecture evolution from JavaFX predecessor to AALAYA v4.0.0">
+                <div class="aalaya-evo-stage">
+                  <span class="aalaya-evo-label">Project History · Earlier Predecessor</span>
+                  <span class="aalaya-evo-title">Legacy JavaFX Application</span>
+                  <span class="aalaya-evo-desc">Initial desktop prototype that established the core rental domain requirements and offline workflow.</span>
+                </div>
+                <div class="aalaya-evo-arrow" aria-hidden="true">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </div>
+                <div class="aalaya-evo-stage aalaya-evo-current">
+                  <span class="aalaya-evo-label">Current Release · AALAYA v4.0.0</span>
+                  <span class="aalaya-evo-title">Rust + Tauri + React + SQLCipher</span>
+                  <span class="aalaya-evo-desc">Complete architectural rebuild, rebranding, encrypted local database, modern UI/UX, and Windows installer delivery.</span>
+                </div>
+              </div>
+
               <div class="approach-steps">
                 <div class="approach-step">
                   <div class="step-number">01</div>
                   <div class="step-content">
-                    <h3>JavaFX for UI</h3>
-                    <p>Chosen over Swing for its modern FXML-based UI separation, CSS styling capability, and superior look. Scene Builder was used for layout design, keeping UI and logic cleanly separated.</p>
+                    <h3>Requirement Analysis &amp; Product Planning</h3>
+                    <p>Mapped real landlord and property manager workflows — from multi-property and unit organization to rent collection, partial payments, maintenance expenses, and tenant move-out settlements — into a structured product roadmap.</p>
                   </div>
                 </div>
                 <div class="approach-step">
                   <div class="step-number">02</div>
                   <div class="step-content">
-                    <h3>SQLite for Storage</h3>
-                    <p>A single-file embedded database — no server setup, no network dependency. Perfect for a single-user offline desktop app. JDBC connectivity via the SQLite JDBC driver.</p>
+                    <h3>Legacy Application Modernization</h3>
+                    <p>Evaluated architectural constraints of the earlier JavaFX implementation and planned a full modernization effort focused on lighter footprint, stronger local data security, and maintainable frontend/backend separation.</p>
                   </div>
                 </div>
                 <div class="approach-step">
                   <div class="step-number">03</div>
                   <div class="step-content">
-                    <h3>Apache PDFBox for Receipts</h3>
-                    <p>PDFBox was chosen over iText due to its open-source Apache 2.0 license. Custom A5 layout built with PDFBox's PDPageContentStream API.</p>
+                    <h3>Architecture Migration to Rust &amp; Tauri</h3>
+                    <p>Rebuilt the desktop core in Rust and Tauri with a React and TypeScript interface — replacing the legacy Java architecture with a native Windows desktop runtime and clean command-based IPC boundaries.</p>
                   </div>
                 </div>
                 <div class="approach-step">
                   <div class="step-number">04</div>
                   <div class="step-content">
-                    <h3>Maven for Build Management</h3>
-                    <p>All dependencies managed via <code>pom.xml</code>. Maven Shade plugin used to produce a fat JAR with all dependencies bundled for distribution.</p>
+                    <h3>Database &amp; Data Compatibility Considerations</h3>
+                    <p>Designed relational schemas on SQLite / SQLCipher with referential integrity, historical record preservation, and careful attention to data migration and backup compatibility across updates.</p>
                   </div>
                 </div>
                 <div class="approach-step">
                   <div class="step-number">05</div>
                   <div class="step-content">
-                    <h3>Inno Setup for Windows Installer</h3>
-                    <p>The final application was packaged into a Windows <code>.exe</code> installer using Inno Setup — includes JRE bundling so the user does not need Java pre-installed.</p>
+                    <h3>UI/UX Redesign &amp; AALAYA Branding</h3>
+                    <p>Established the AALAYA brand identity (Midnight Navy, Emerald Teal, Cloud White) and crafted a clean desktop interface with System Default, Dark Obsidian, and Light Porcelain themes plus persistent window geometry.</p>
+                  </div>
+                </div>
+                <div class="approach-step">
+                  <div class="step-number">06</div>
+                  <div class="step-content">
+                    <h3>Financial Calculation &amp; Reporting Logic</h3>
+                    <p>Implemented reliable accounting calculations for monthly rent dues, partial and overdue balances, deposits, income/expense ledgers, move-out settlements, PDF reports and receipts, and Excel exports.</p>
+                  </div>
+                </div>
+                <div class="approach-step">
+                  <div class="step-number">07</div>
+                  <div class="step-content">
+                    <h3>Windows Installer Packaging</h3>
+                    <p>Configured native Windows packaging and installation flows for AALAYA v4.0.0 so the offline desktop application installs cleanly without manual runtime setup.</p>
+                  </div>
+                </div>
+                <div class="approach-step">
+                  <div class="step-number">08</div>
+                  <div class="step-content">
+                    <h3>Testing, Debugging &amp; Quality Verification</h3>
+                    <p>Executed structured functional, boundary, data-integrity, backup/restore, and packaging checks to catch calculation defects, UI edge cases, and environment-specific issues prior to release.</p>
+                  </div>
+                </div>
+                <div class="approach-step">
+                  <div class="step-number">09</div>
+                  <div class="step-content">
+                    <h3>Release Preparation &amp; Documentation</h3>
+                    <p>Finalized release artifacts, versioning (v4.0.0), and supporting documentation for the offline Windows release while scoping the architecture for the upcoming online edition.</p>
                   </div>
                 </div>
               </div>
             </section>
 
-            <!-- QA angle -->
-            <section class="project-section reveal-up" aria-labelledby="qa-angle-heading">
-              <h2 id="qa-angle-heading" class="project-section-title">
-                <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i> QA Perspective
+            <!-- 8. SECURITY & DATA PROTECTION -->
+            <section class="project-section reveal-up" aria-labelledby="security-heading">
+              <h2 id="security-heading" class="project-section-title">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Security &amp; Data Protection
+              </h2>
+              <div class="aalaya-security-panel">
+                <p class="aalaya-security-intro">
+                  Because rental management involves sensitive tenant profiles, payment ledgers, and property financials, AALAYA v4.0.0 treats local data protection as a foundational design requirement rather than an afterthought.
+                </p>
+                <div class="aalaya-security-grid">
+                  <div class="aalaya-security-item">
+                    <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Local Encrypted Database Storage</h3>
+                    <p>All application data is stored locally using SQLite with SQLCipher encryption, protecting records at rest on the user's machine without requiring cloud storage.</p>
+                  </div>
+                  <div class="aalaya-security-item">
+                    <h3><i class="fa-solid fa-key" aria-hidden="true"></i> Secure Application Authentication</h3>
+                    <p>Local authentication gates access to property records, tenant information, and financial dashboards before the workspace opens.</p>
+                  </div>
+                  <div class="aalaya-security-item">
+                    <h3><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Audit Logging</h3>
+                    <p>Key actions and record modifications are recorded in audit logs to maintain operational traceability and accountability over time.</p>
+                  </div>
+                  <div class="aalaya-security-item">
+                    <h3><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Portable Encrypted Backups &amp; Restoration</h3>
+                    <p>Users can generate portable encrypted backups and restore data cleanly, safeguarding property histories against hardware failure or accidental loss.</p>
+                  </div>
+                  <div class="aalaya-security-item aalaya-security-item-wide">
+                    <h3><i class="fa-solid fa-life-ring" aria-hidden="true"></i> Recovery &amp; Emergency Key Mechanisms</h3>
+                    <p>Built-in recovery and emergency backup/key workflows ensure legitimate owners retain controlled access and recoverability even in critical lockout or device-recovery scenarios.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 9. DEVELOPER'S QA PERSPECTIVE -->
+            <section class="project-section reveal-up" aria-labelledby="qa-perspective-heading">
+              <h2 id="qa-perspective-heading" class="project-section-title">
+                <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i> Developer's QA Perspective
               </h2>
               <p>
-                Building this application end-to-end gave me direct insight into where software breaks from a developer's point of view — which has made me a significantly sharper manual QA tester:
+                Building and modernizing AALAYA as an independent personal project gave me end-to-end ownership of both engineering and quality verification. Designing every layer — from Rust backend commands and encrypted schemas to desktop UI flows and Windows installation — directly strengthened my practical perspective as an SQA Engineer:
               </p>
               <div class="responsibility-grid" style="margin-top:1.25rem">
                 <div class="responsibility-card">
-                  <div class="resp-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-                  <h3>Boundary Awareness</h3>
-                  <p>I know exactly what happens when a rent amount field receives alphabetic input, or when a date picker receives a past date — because I had to handle those edge cases in code.</p>
+                  <div class="resp-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
+                  <h3>Software Architecture</h3>
+                  <p>Migrating from a legacy JavaFX codebase to Rust, Tauri, React, and TypeScript sharpened my understanding of separation of concerns, IPC contracts, and how architectural choices affect testability and defect isolation.</p>
                 </div>
                 <div class="responsibility-card">
-                  <div class="resp-icon"><i class="fa-solid fa-database"></i></div>
-                  <h3>Database Integrity</h3>
-                  <p>Designing foreign key relationships and cascade behaviours gave me deep understanding of data consistency bugs — what to look for when testing CRUD-heavy applications.</p>
+                  <div class="resp-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+                  <h3>Database Integrity &amp; Financial Accuracy</h3>
+                  <p>Implementing rent ledgers, partial payments, overdue balances, and move-out settlements reinforced rigorous verification of relational constraints, rounding, boundary values, and historical data consistency.</p>
                 </div>
                 <div class="responsibility-card">
-                  <div class="resp-icon"><i class="fa-solid fa-file-zipper"></i></div>
-                  <h3>Packaging &amp; Install Testing</h3>
-                  <p>Distributing a packaged installer taught me to think about environment-specific failures — missing runtime dependencies, file permission issues, and first-run configuration errors.</p>
+                  <div class="resp-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></div>
+                  <h3>Security &amp; Recoverability</h3>
+                  <p>Working with SQLCipher encryption, authentication, audit trails, and emergency recovery keys taught me to test negative paths, permission boundaries, and backup/restore reliability thoroughly.</p>
                 </div>
                 <div class="responsibility-card">
-                  <div class="resp-icon"><i class="fa-solid fa-user-check"></i></div>
-                  <h3>Real User Feedback</h3>
-                  <p>The app was used by a real end-user, which produced genuine usability feedback — a practical lesson in the difference between what passes a test and what actually works for a person.</p>
+                  <div class="resp-icon"><i class="fa-solid fa-check-double" aria-hidden="true"></i></div>
+                  <h3>Usability &amp; Release Quality</h3>
+                  <p>Testing theme switching, window-state persistence, PDF/Excel outputs, and clean Windows installations strengthened my attention to real-world usability and deployment edge cases beyond functional pass/fail checks.</p>
                 </div>
+              </div>
+            </section>
+
+            <!-- 10. FINAL PROJECT SUMMARY -->
+            <section class="project-section reveal-up" aria-labelledby="summary-heading">
+              <h2 id="summary-heading" class="project-section-title">
+                <i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Project Summary
+              </h2>
+              <div class="aalaya-summary-card">
+                <p>
+                  <strong>AALAYA v4.0.0</strong> represents the culmination of a complete architectural rebuild, rebranding, and quality-driven engineering effort — evolving from an earlier JavaFX predecessor into a modern, encrypted, offline-first Windows desktop application powered by Rust, Tauri, React, TypeScript, and SQLite / SQLCipher.
+                </p>
+                <p>
+                  With the offline Windows desktop edition officially released and the online web-based edition currently under development, AALAYA showcases practical end-to-end capability across product planning, full-stack desktop architecture, data security, financial reporting, and software quality assurance.
+                </p>
               </div>
             </section>
 
           </div>
 
           <!-- SIDEBAR -->
-          <aside class="project-sidebar" aria-label="Project summary">
+          <aside class="project-sidebar" aria-label="AALAYA project summary">
 
             <div class="sidebar-card reveal-up">
-              <h3 class="sidebar-card-title">Tech Stack</h3>
-              <div class="sidebar-tags">
-                <span class="tag">Java 17</span>
-                <span class="tag">JavaFX</span>
-                <span class="tag">FXML</span>
-                <span class="tag">SQLite</span>
-                <span class="tag">JDBC</span>
-                <span class="tag">Maven</span>
-                <span class="tag">Apache PDFBox</span>
-                <span class="tag">Apache POI</span>
-                <span class="tag">Inno Setup</span>
-                <span class="tag">Scene Builder</span>
-              </div>
-            </div>
-
-            <div class="sidebar-card reveal-up" style="--delay:0.1s">
-              <h3 class="sidebar-card-title">Key Features</h3>
-              <ul class="sidebar-list">
-                <li><i class="fa-solid fa-check"></i> Flat &amp; tenant management</li>
-                <li><i class="fa-solid fa-check"></i> Monthly rent collection</li>
-                <li><i class="fa-solid fa-check"></i> PDF receipt generation</li>
-                <li><i class="fa-solid fa-check"></i> Excel export (Apache POI)</li>
-                <li><i class="fa-solid fa-check"></i> Repair &amp; maintenance log</li>
-                <li><i class="fa-solid fa-check"></i> Move-out settlement</li>
-                <li><i class="fa-solid fa-check"></i> Audit log</li>
-                <li><i class="fa-solid fa-check"></i> Database backup</li>
-                <li><i class="fa-solid fa-check"></i> Windows installer (.exe)</li>
+              <h3 class="sidebar-card-title">Product Snapshot</h3>
+              <ul class="aalaya-kv-list">
+                <li>
+                  <span class="aalaya-kv-key">Product</span>
+                  <span class="aalaya-kv-val">AALAYA</span>
+                </li>
+                <li>
+                  <span class="aalaya-kv-key">Version</span>
+                  <span class="aalaya-kv-val">v4.0.0</span>
+                </li>
+                <li>
+                  <span class="aalaya-kv-key">Category</span>
+                  <span class="aalaya-kv-val">Property &amp; Rent</span>
+                </li>
+                <li>
+                  <span class="aalaya-kv-key">Platform</span>
+                  <span class="aalaya-kv-val">Windows Desktop</span>
+                </li>
+                <li>
+                  <span class="aalaya-kv-key">Offline</span>
+                  <span class="aalaya-kv-val aalaya-kv-released">Released</span>
+                </li>
+                <li>
+                  <span class="aalaya-kv-key">Online</span>
+                  <span class="aalaya-kv-val aalaya-kv-dev">Under Development</span>
+                </li>
+                <li>
+                  <span class="aalaya-kv-key">Developer</span>
+                  <span class="aalaya-kv-val">Dibya Jyoti Dhar</span>
+                </li>
               </ul>
             </div>
 
-            <div class="sidebar-card reveal-up" style="--delay:0.15s">
-              <h3 class="sidebar-card-title">Type</h3>
+            <div class="sidebar-card reveal-up" style="--delay:0.08s">
+              <h3 class="sidebar-card-title">Technology Stack</h3>
+              <div class="sidebar-tags">
+                <span class="tag">Rust</span>
+                <span class="tag">Tauri</span>
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">SQLite / SQLCipher</span>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+              </div>
+            </div>
+
+            <div class="sidebar-card reveal-up" style="--delay:0.14s">
+              <h3 class="sidebar-card-title">Released Highlights</h3>
               <ul class="sidebar-list">
-                <li><i class="fa-solid fa-desktop"></i> Desktop (Windows)</li>
-                <li><i class="fa-solid fa-wifi-slash"></i> Fully offline</li>
-                <li><i class="fa-solid fa-user"></i> Single-user</li>
-                <li><i class="fa-solid fa-box"></i> Packaged installer</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Multi-property &amp; apartment management</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Tenant records &amp; deposit tracking</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Monthly rent &amp; outstanding dues</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Financial dashboard &amp; visual charts</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Income, expense &amp; maintenance logs</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> PDF reports, receipts &amp; Excel export</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Move-out settlement calculations</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> SQLCipher encryption &amp; audit logs</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Encrypted backups &amp; recovery keys</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> System, Dark Obsidian &amp; Light Porcelain</li>
               </ul>
             </div>
 
             <div class="sidebar-card sidebar-card-cta reveal-up" style="--delay:0.2s">
-              <p>Want to learn more about this project or discuss the architecture?</p>
+              <p>Interested in AALAYA's architecture, migration from JavaFX to Rust/Tauri, or QA approach?</p>
               <a href="index.html#contact" class="btn btn-primary btn-block">
-                <i class="fa-solid fa-envelope"></i> Contact Me
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact Me
               </a>
             </div>
 
@@ -303,7 +794,7 @@
         <div class="next-project-inner">
           <a href="RuBIMS-Test-Cases.html" class="next-project-link">
             <span class="next-label">See Also</span>
-            <span class="next-title">RuBIMS Manual QA Project <i class="fa-solid fa-arrow-right"></i></span>
+            <span class="next-title">RuBIMS Manual QA Project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </a>
         </div>
       </div>
@@ -327,5 +818,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/notices.js"></script>
 </body>
 </html>
