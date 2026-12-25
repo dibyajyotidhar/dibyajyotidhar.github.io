@@ -19,7 +19,7 @@
 
 (function initSnowPlaygroundModule() {
   const MAX_SNOWBALLS = 14;
-  const MAX_SNOWMEN = 6;
+  const MAX_SNOWMEN = 8;
   const PLAYGROUND_HEIGHT = 176; // Restored compact viewport-bottom canvas height
   const BANK_COLS = 104;
   const MIN_BALL_RADIUS = 9;
@@ -81,7 +81,8 @@
         Math.cos(t * Math.PI * 7.5 + 1.1) * (mobile ? 2 : 3.2) +
         Math.sin(t * Math.PI) * (mobile ? 2.5 : 4.5);
       baseSnowHeights[i] = Math.max(12, baseDepth + mound);
-      snowHeights[i] = baseSnowHeights[i];
+      // Start with NO snow at the bottom when the site opens; it grows organically over time
+      snowHeights[i] = 0;
     }
   }
 
@@ -97,6 +98,14 @@
 
   function getBankSurfaceY(x) {
     return height - getBankHeightAtX(x);
+  }
+
+  /**
+   * Physical resting Y center for a snowball of radius r on top of the snow bank.
+   * Ensures snowballs rest on the snow surface and can never be pushed/dragged underneath it.
+   */
+  function getSnowballFloorY(x, r) {
+    return getBankSurfaceY(x) - r * 0.85;
   }
 
   /**
@@ -120,12 +129,18 @@
     return harvested;
   }
 
+  let elapsedSeconds = 0;
+
   function refillSnowBank(dt) {
-    // Very slow natural accumulation from falling snow so carved trenches stay clearly visible
+    elapsedSeconds += dt;
+    // Grow slowly & naturally from 0 over ~4-5 minutes, then gently refill carved tracks
+    const baseRate = elapsedSeconds < 300 ? 0.095 : 0.025;
     for (let i = 0; i < BANK_COLS; i++) {
       const target = baseSnowHeights[i];
       if (snowHeights[i] < target) {
-        snowHeights[i] = Math.min(target, snowHeights[i] + dt * 0.14);
+        // Subtle organic variation across columns so drifts form naturally
+        const wave = 0.75 + 0.5 * Math.sin(i * 0.37 + elapsedSeconds * 0.4);
+        snowHeights[i] = Math.min(target, snowHeights[i] + dt * baseRate * wave);
       }
     }
   }
@@ -465,37 +480,56 @@
       b.vy = dragState.vy;
 
       if (dragState.type === 'roll') {
-        // Rolling along the snow bank visibly carves snow and grows the ball up to MAX_BALL_RADIUS!
+        // Rolling along the snow bank visibly carves snow and grows the ball;
+        // lifting it upward over another snowball or 2-tier snowman lets you stack in one continuous drag!
         b.x = Math.max(b.r, Math.min(width - b.r, x));
         const bankY = getBankSurfaceY(b.x);
-        b.y = Math.min(bankY - b.r * 0.72, Math.max(b.r + 6, y));
+        const floorY = getSnowballFloorY(b.x, b.r);
+        b.y = Math.min(floorY, Math.max(b.r + 4, y));
+        if (y > floorY) {
+          if (dragState.vy > 0) dragState.vy = 0;
+          b.squash = 0.92;
+        } else {
+          b.squash = 1;
+        }
         b.rotation += dx * 0.08;
 
-        const nearSnow = y >= bankY - b.r - 22;
+        const nearSnow = b.y >= floorY - 14;
         if (nearSnow && stepDist > 0.5 && b.r < MAX_BALL_RADIUS) {
           const spread = Math.max(2, Math.min(6, Math.round(b.r / 6)));
           const harvested = scoopSnowAtX(b.x, Math.min(2.6, stepDist * 0.14), spread);
           if (harvested > 0.05) {
-            // Grow noticeably as more snow is harvested while rolling!
             b.r = Math.min(MAX_BALL_RADIUS, b.r + Math.min(0.95, harvested * 0.065 + stepDist * 0.032));
+            b.y = Math.min(getSnowballFloorY(b.x, b.r), b.y);
             if (Math.random() < 0.45) spawnPuff(b.x, bankY, 1, 0.65);
           }
         }
+
+        // Show stack snap preview when lifted onto another snowball or 2-tier snowman in one go
+        dragState.stackTarget = findStackTarget(b);
       } else if (dragState.type === 'ball') {
-        // Grabbed existing snowball: lift to stack on top OR roll along snow bank to grow bigger!
+        // Grabbed existing snowball: physically blocked by snow surface (cannot be dragged under snow!)
         b.x = Math.max(b.r, Math.min(width - b.r, x));
-        b.y = Math.max(b.r + 4, Math.min(height - b.r * 0.65, y));
+        const bankY = getBankSurfaceY(b.x);
+        const floorY = getSnowballFloorY(b.x, b.r);
+        b.y = Math.max(b.r + 4, Math.min(floorY, y));
+        if (y > floorY) {
+          if (dragState.vy > 0) dragState.vy = 0;
+          b.squash = 0.92;
+        } else {
+          b.squash = 1;
+        }
         b.rotation += dx * 0.05;
 
-        const bankY = getBankSurfaceY(b.x);
         const rollingAlongSnow =
-          b.y >= bankY - b.r - 10 && Math.abs(dx) > Math.abs(dy) * 1.1 && stepDist > 1;
+          b.y >= floorY - 12 && Math.abs(dx) > Math.abs(dy) * 1.1 && stepDist > 1;
 
         if (rollingAlongSnow && b.r < MAX_BALL_RADIUS) {
           const spread = Math.max(2, Math.min(6, Math.round(b.r / 6)));
           const harvested = scoopSnowAtX(b.x, Math.min(2.4, stepDist * 0.13), spread);
           if (harvested > 0.05) {
             b.r = Math.min(MAX_BALL_RADIUS, b.r + Math.min(0.85, harvested * 0.055 + stepDist * 0.026));
+            b.y = Math.min(getSnowballFloorY(b.x, b.r), b.y);
             if (Math.random() < 0.35) spawnPuff(b.x, bankY, 1, 0.6);
           }
         }
@@ -564,7 +598,7 @@
       const harvested = scoopSnowAtX(x, 6.5, 4);
       if (harvested < 0.5) return;
 
-      const startY = getBankSurfaceY(x) - 10;
+      const startY = getSnowballFloorY(x, 10.5);
       const newBall = createSnowball(x, startY, 10.5);
       newBall.dragging = true;
       spawnPuff(x, getBankSurfaceY(x), 7, 0.85);
@@ -603,8 +637,8 @@
       return;
     }
 
-    // ONLY an explicitly grabbed snowball ('ball') placed ON TOP of another ball/snowman stacks!
-    if (state.type === 'ball') {
+    // Allow stacking in ONE continuous drag (roll -> lift onto target) OR grab -> lift onto target!
+    if (state.type === 'ball' || (state.type === 'roll' && state.moved)) {
       const releaseSpeed = Math.hypot(state.vx, state.vy);
       const stack = state.stackTarget || findStackTarget(b);
 
@@ -666,7 +700,7 @@
       if (b.x < b.r + 4) { b.x = b.r + 4; b.vx = Math.abs(b.vx) * 0.45; }
       if (b.x > width - b.r - 4) { b.x = width - b.r - 4; b.vx = -Math.abs(b.vx) * 0.45; }
 
-      const floorY = getBankSurfaceY(b.x) - b.r * 0.72;
+      const floorY = getSnowballFloorY(b.x, b.r);
       if (b.y > floorY) {
         if (b.vy > 80) {
           b.squash = 0.85;
@@ -800,6 +834,12 @@
   }
 
   function drawSnowBank(light) {
+    let maxH = 0;
+    for (let i = 0; i < BANK_COLS; i++) {
+      if (snowHeights[i] > maxH) maxH = snowHeights[i];
+    }
+    if (maxH < 0.35) return; // Completely clean screen bottom at page open!
+
     ctx.save();
     // Subtle back drift ridge
     ctx.beginPath();
@@ -1028,8 +1068,8 @@
     // 2. Smooth bottom snow bank (with visible carved dips!)
     drawSnowBank(light);
 
-    // 3. Subtle snap-ring preview when holding a grabbed ball directly on top of a stack target
-    if (dragState && dragState.type === 'ball' && dragState.stackTarget) {
+    // 3. Subtle snap-ring preview when holding a snowball directly on top of a stack target
+    if (dragState && dragState.stackTarget) {
       const st = dragState.stackTarget;
       ctx.save();
       ctx.strokeStyle = light ? 'rgba(2, 132, 199, 0.55)' : 'rgba(0, 212, 255, 0.65)';
@@ -1100,6 +1140,7 @@
     if (isReducedMotion()) return;
 
     active = true;
+    elapsedSeconds = 0;
     snowballs = [];
     snowmen = [];
     puffs = [];
