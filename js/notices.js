@@ -243,6 +243,9 @@
       seasonLayerEl.remove();
       seasonLayerEl = null;
     }
+    if (window.__djdSnowPlayground && typeof window.__djdSnowPlayground.unmount === 'function') {
+      window.__djdSnowPlayground.unmount();
+    }
     document.documentElement.removeAttribute('data-season');
     document.documentElement.removeAttribute('data-durga-puja-peak');
     document.documentElement.removeAttribute('data-christmas-decor');
@@ -1378,6 +1381,11 @@
           frag.appendChild(flake);
         }
         layer.appendChild(frag);
+
+        // Mount interactive viewport-bottom snow bank, snowball rolling & mouse-tracking snow person
+        if (window.__djdSnowPlayground && typeof window.__djdSnowPlayground.mount === 'function') {
+          window.__djdSnowPlayground.mount();
+        }
       }
     } else if (effectiveSeason === 'spring') {
       const ambient = document.createElement('div');

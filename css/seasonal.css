@@ -296,8 +296,74 @@ html[data-season="late_autumn"] .footer {
 
 /* ═══════════════════════════════════════════════════════
    5. WINTER — শীত (পৌষ – মাঘ)
-   Gentle animated snowfall + cool blue-white atmosphere
+   Gentle animated snowfall + cool blue-white atmosphere +
+   Interactive viewport-bottom Snow Bank & Snow Person Playground
 ═══════════════════════════════════════════════════════ */
+html[data-season="winter"] .footer {
+  padding-bottom: calc(2rem + 46px);
+}
+
+.winter-snow-playground {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 176px;
+  z-index: 1200;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.winter-snow-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.snow-playground-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 42px;
+  transform: translateX(-50%) translateY(8px);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-accent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.snow-playground-hint i {
+  color: var(--accent);
+  margin-right: 0.35rem;
+}
+
+.snow-playground-hint.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 640px) {
+  .snow-playground-hint {
+    font-size: 0.65rem;
+    padding: 0.35rem 0.7rem;
+    max-width: calc(100vw - 1.5rem);
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 .season-winter-ambient {
   position: absolute;
   inset: 0;
@@ -1268,6 +1334,9 @@ html[data-boishakh-decor="true"] .footer {
 
 /* ─── REDUCED MOTION RESPECT ─── */
 @media (prefers-reduced-motion: reduce) {
+  .winter-snow-playground {
+    display: none !important;
+  }
   .rain-lightning,
   .raindrop,
   .rain-ripple,
