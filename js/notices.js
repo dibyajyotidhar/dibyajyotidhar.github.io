@@ -136,9 +136,26 @@
 
   /* ─── Durga Puja & Celebration Matching ─── */
   function isDurgaPujaActiveOn(dhakaDate) {
+    const pujaCel = (CONFIG.celebrations || []).find((c) => c.id === 'durga_puja');
+    if (pujaCel && pujaCel.enabled === false) return false;
     const entry = CONFIG.durgaPujaDates && CONFIG.durgaPujaDates[dhakaDate.year];
     if (!entry || !entry.start || !entry.end) return false;
     return dhakaDate.ymd >= entry.start && dhakaDate.ymd <= entry.end;
+  }
+
+  function isChristmasDecorActiveOn(dhakaDate) {
+    const xmas = (CONFIG.celebrations || []).find((c) => c.id === 'christmas');
+    return Boolean(xmas && isCelebrationActiveOn(xmas, dhakaDate));
+  }
+
+  function isNewYearDecorActiveOn(dhakaDate) {
+    const ny = (CONFIG.celebrations || []).find((c) => c.id === 'new_year');
+    return Boolean(ny && isCelebrationActiveOn(ny, dhakaDate));
+  }
+
+  function isBoishakhDecorActiveOn(dhakaDate) {
+    const bsk = (CONFIG.celebrations || []).find((c) => c.id === 'pohela_boishakh');
+    return Boolean(bsk && isCelebrationActiveOn(bsk, dhakaDate));
   }
 
   function isCelebrationActiveOn(cel, dhakaDate) {
@@ -228,6 +245,9 @@
     }
     document.documentElement.removeAttribute('data-season');
     document.documentElement.removeAttribute('data-durga-puja-peak');
+    document.documentElement.removeAttribute('data-christmas-decor');
+    document.documentElement.removeAttribute('data-new-year-decor');
+    document.documentElement.removeAttribute('data-boishakh-decor');
   }
 
   function buildAlpanaSvg() {
@@ -379,7 +399,842 @@
     `;
   }
 
-  function mountSeasonLayer(seasonId, isDurgaPujaPeak) {
+  /* ─── Sitewide Christmas Theme Decor Builders (Active ONLY during Christmas dates) ─── */
+  function buildChristmasGarlandSwagSvg(index) {
+    const d1 = (-((index * 0.45) % 2.2)).toFixed(2);
+    const d2 = (-((index * 0.75 + 0.6) % 2.4)).toFixed(2);
+    const d3 = (-((index * 0.55 + 1.2) % 2.6)).toFixed(2);
+    return `
+      <svg class="xmas-garland-swag" viewBox="0 0 180 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Scalloped pine garland & wire -->
+        <path d="M0 3 Q 90 28 180 3" stroke="#14532D" stroke-width="5.5" stroke-linecap="round" opacity="0.88" />
+        <path d="M0 3 Q 90 28 180 3" stroke="#15803D" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round" />
+        <path d="M0 5 Q 90 31 180 5" stroke="#B45309" stroke-width="0.9" opacity="0.7" />
+        <!-- Holly leaves & red berries at swag joints -->
+        <g transform="translate(90 17)">
+          <path d="M-9 -1 C -5 -5, -1 -4, 0 0 C -3 3, -7 3, -9 -1Z" fill="#166534" />
+          <path d="M9 -1 C 5 -5, 1 -4, 0 0 C 3 3, 7 3, 9 -1Z" fill="#15803D" />
+          <circle cx="-1.6" cy="0.5" r="2" fill="#DC2626" />
+          <circle cx="1.8" cy="0.5" r="2" fill="#EF4444" />
+          <circle cx="0" cy="-1.6" r="1.8" fill="#B91C1C" />
+        </g>
+        <!-- Twinkling fairy light bulbs -->
+        <g class="xmas-bulb" style="color:#FACC15;--bulb-speed:2.3s;--bulb-delay:${d1}s">
+          <rect x="26.5" y="10" width="3" height="2.5" rx="0.6" fill="#475569" />
+          <ellipse cx="28" cy="15.5" rx="2.8" ry="3.8" fill="#FDE047" stroke="#B45309" stroke-width="0.5" />
+        </g>
+        <g class="xmas-bulb" style="color:#EF4444;--bulb-speed:2.7s;--bulb-delay:${d2}s">
+          <rect x="57.5" y="15.5" width="3" height="2.5" rx="0.6" fill="#475569" />
+          <ellipse cx="59" cy="21" rx="2.8" ry="3.8" fill="#EF4444" stroke="#991B1B" stroke-width="0.5" />
+        </g>
+        <g class="xmas-bulb" style="color:#22C55E;--bulb-speed:2.5s;--bulb-delay:${d3}s">
+          <rect x="119.5" y="15.5" width="3" height="2.5" rx="0.6" fill="#475569" />
+          <ellipse cx="121" cy="21" rx="2.8" ry="3.8" fill="#22C55E" stroke="#166534" stroke-width="0.5" />
+        </g>
+        <g class="xmas-bulb" style="color:#38BDF8;--bulb-speed:2.9s;--bulb-delay:${d1}s">
+          <rect x="150.5" y="10" width="3" height="2.5" rx="0.6" fill="#475569" />
+          <ellipse cx="152" cy="15.5" rx="2.8" ry="3.8" fill="#38BDF8" stroke="#0369A1" stroke-width="0.5" />
+        </g>
+      </svg>
+    `;
+  }
+
+  function buildChristmasTopLeftSvg() {
+    // Golden Jingle Bells with crimson bow + hanging swaying Christmas baubles + holly
+    return `
+      <svg viewBox="0 0 120 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Hanging golden bell pair -->
+        <g class="xmas-pendulum" style="--swing-speed:4.8s;--swing-delay:0s">
+          <line x1="42" y1="0" x2="42" y2="26" stroke="#D97706" stroke-width="1.5" />
+          <!-- Left bell -->
+          <g transform="translate(29 34) rotate(-18)">
+            <path d="M0 0 C -8 6, -12 18, -14 26 H 14 C 12 18, 8 6, 0 0Z" fill="#FACC15" stroke="#B45309" stroke-width="1.2" />
+            <ellipse cx="0" cy="26" rx="14" ry="3.5" fill="#EAB308" stroke="#B45309" stroke-width="1" />
+            <circle cx="0" cy="29" r="3.2" fill="#B45309" />
+          </g>
+          <!-- Right bell -->
+          <g transform="translate(55 34) rotate(18)">
+            <path d="M0 0 C -8 6, -12 18, -14 26 H 14 C 12 18, 8 6, 0 0Z" fill="#FDE047" stroke="#B45309" stroke-width="1.2" />
+            <ellipse cx="0" cy="26" rx="14" ry="3.5" fill="#EAB308" stroke="#B45309" stroke-width="1" />
+            <circle cx="0" cy="29" r="3.2" fill="#B45309" />
+          </g>
+          <!-- Holly leaves -->
+          <path d="M42 26 C 30 19, 20 21, 16 28 C 26 30, 35 30, 42 26Z" fill="#15803D" />
+          <path d="M42 26 C 54 19, 64 21, 68 28 C 58 30, 49 30, 42 26Z" fill="#166534" />
+          <!-- Crimson ribbon bow -->
+          <path d="M42 26 C 31 14, 22 24, 33 32 L 42 28 Z" fill="#DC2626" stroke="#991B1B" stroke-width="0.8" />
+          <path d="M42 26 C 53 14, 62 24, 51 32 L 42 28 Z" fill="#EF4444" stroke="#991B1B" stroke-width="0.8" />
+          <circle cx="42" cy="27" r="4" fill="#B91C1C" />
+        </g>
+        <!-- Swaying red bauble ornament -->
+        <g class="xmas-pendulum" style="--swing-speed:5.4s;--swing-delay:-1.2s">
+          <line x1="88" y1="0" x2="88" y2="74" stroke="#D97706" stroke-width="1.2" />
+          <rect x="84" y="72" width="8" height="5" rx="1.5" fill="#EAB308" />
+          <circle cx="88" cy="91" r="15" fill="#DC2626" stroke="#991B1B" stroke-width="1.2" />
+          <path d="M75 91 Q 88 99 101 91" stroke="#FDE047" stroke-width="1.8" fill="none" />
+          <circle cx="82" cy="84" r="3" fill="#FFFFFF" opacity="0.35" />
+        </g>
+      </svg>
+    `;
+  }
+
+  function buildChristmasTopRightSvg() {
+    // Classic Evergreen Christmas Wreath + Red Bow + Swaying Candy Cane & Gold Star
+    return `
+      <svg viewBox="0 0 120 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Hanging Evergreen Wreath -->
+        <g transform="translate(70 48)">
+          <line x1="0" y1="-48" x2="0" y2="-26" stroke="#D97706" stroke-width="1.5" />
+          <circle cx="0" cy="0" r="24" stroke="#14532D" stroke-width="12" />
+          <circle cx="0" cy="0" r="24" stroke="#15803D" stroke-width="7.5" stroke-dasharray="9 5" />
+          <circle cx="0" cy="0" r="24" stroke="#22C55E" stroke-width="2.5" stroke-dasharray="4 9" opacity="0.7" />
+          <!-- Gold & crimson berries around wreath -->
+          <circle cx="-18" cy="-14" r="2.6" fill="#FACC15" />
+          <circle cx="19"  cy="-12" r="2.6" fill="#EF4444" />
+          <circle cx="-22" cy="8"   r="2.6" fill="#EF4444" />
+          <circle cx="21"  cy="10"  r="2.6" fill="#FACC15" />
+          <circle cx="-10" cy="21"  r="2.5" fill="#FDE047" />
+          <circle cx="10"  cy="21"  r="2.5" fill="#EF4444" />
+          <!-- Crimson Wreath Bow at top -->
+          <path d="M0 -24 C -13 -35, -20 -22, -8 -17 L 0 -22Z" fill="#DC2626" stroke="#991B1B" stroke-width="0.8" />
+          <path d="M0 -24 C 13 -35, 20 -22, 8 -17 L 0 -22Z" fill="#EF4444" stroke="#991B1B" stroke-width="0.8" />
+          <path d="M-2 -21 L -9 -7 L -3 -9 L 0 -20Z" fill="#B91C1C" />
+          <path d="M2 -21 L 9 -7 L 3 -9 L 0 -20Z" fill="#DC2626" />
+          <circle cx="0" cy="-22" r="4" fill="#B91C1C" />
+        </g>
+        <!-- Swaying Candy Cane + Star -->
+        <g class="xmas-pendulum" style="--swing-speed:5.2s;--swing-delay:-1.7s">
+          <line x1="28" y1="0" x2="28" y2="70" stroke="#D97706" stroke-width="1.2" />
+          <path d="M28 112 V 82 C 28 72, 42 72, 42 82" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M28 112 V 82 C 28 72, 42 72, 42 82" stroke="#DC2626" stroke-width="6.5" stroke-dasharray="5 6" stroke-linecap="round" />
+          <path d="M28 112 V 82 C 28 72, 42 72, 42 82" stroke="#991B1B" stroke-width="0.7" fill="none" opacity="0.45" />
+        </g>
+      </svg>
+    `;
+  }
+
+  function buildChristmasBottomLeftSvg() {
+    // Decorated Christmas Tree with Glowing Star Topper + Wrapped Gift Boxes
+    return `
+      <svg viewBox="0 0 136 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Star Topper -->
+        <path class="xmas-star-glow" d="M58 6L61.2 14.2L70 14.8L63.2 20.4L65.4 29L58 24.2L50.6 29L52.8 20.4L46 14.8L54.8 14.2L58 6Z" fill="#FACC15" stroke="#B45309" stroke-width="0.8" />
+        <!-- Tree Pine Tiers -->
+        <path d="M58 24 L 34 56 H 82 Z" fill="#15803D" stroke="#14532D" stroke-width="1" />
+        <path d="M58 44 L 24 86 H 92 Z" fill="#166534" stroke="#14532D" stroke-width="1" />
+        <path d="M58 68 L 14 120 H 102 Z" fill="#14532D" stroke="#052E16" stroke-width="1" />
+        <!-- Golden Tinsel Swags -->
+        <path d="M40 50 Q 58 58 76 50" stroke="#FDE047" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+        <path d="M31 78 Q 58 88 85 78" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round" opacity="0.85" />
+        <path d="M22 108 Q 58 120 94 108" stroke="#FDE047" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+        <!-- Tree Trunk -->
+        <rect x="50" y="120" width="16" height="24" rx="2.5" fill="#78350F" />
+        <!-- Twinkling Tree Ornaments -->
+        <circle class="xmas-bulb" style="color:#EF4444;--bulb-speed:2.4s;--bulb-delay:0s" cx="50" cy="46" r="3.4" fill="#EF4444" />
+        <circle class="xmas-bulb" style="color:#FACC15;--bulb-speed:2.8s;--bulb-delay:-0.8s" cx="66" cy="54" r="3.2" fill="#FACC15" />
+        <circle class="xmas-bulb" style="color:#38BDF8;--bulb-speed:2.6s;--bulb-delay:-1.3s" cx="42" cy="74" r="3.5" fill="#38BDF8" />
+        <circle class="xmas-bulb" style="color:#EF4444;--bulb-speed:2.2s;--bulb-delay:-0.5s" cx="72" cy="76" r="3.5" fill="#EF4444" />
+        <circle class="xmas-bulb" style="color:#FDE047;--bulb-speed:3.0s;--bulb-delay:-1.7s" cx="56" cy="86" r="3.4" fill="#FDE047" />
+        <circle class="xmas-bulb" style="color:#EF4444;--bulb-speed:2.5s;--bulb-delay:-0.4s" cx="34" cy="106" r="3.8" fill="#EF4444" />
+        <circle class="xmas-bulb" style="color:#FACC15;--bulb-speed:2.7s;--bulb-delay:-1.1s" cx="60" cy="108" r="3.8" fill="#FACC15" />
+        <circle class="xmas-bulb" style="color:#38BDF8;--bulb-speed:2.3s;--bulb-delay:-1.9s" cx="84" cy="105" r="3.6" fill="#38BDF8" />
+        <!-- Gift Box 1 (Crimson + Gold Ribbon) -->
+        <g transform="translate(12 120)">
+          <rect x="0" y="6" width="28" height="22" rx="3" fill="#DC2626" stroke="#991B1B" stroke-width="1" />
+          <rect x="11.5" y="6" width="5" height="22" fill="#FACC15" />
+          <rect x="0" y="14.5" width="28" height="4.5" fill="#FACC15" />
+          <path d="M14 6 C 8 0, 4 5, 11 7 Z" fill="#FDE047" />
+          <path d="M14 6 C 20 0, 24 5, 17 7 Z" fill="#FACC15" />
+        </g>
+        <!-- Gift Box 2 (Emerald + White Ribbon) -->
+        <g transform="translate(86 124)">
+          <rect x="0" y="4" width="26" height="20" rx="3" fill="#15803D" stroke="#14532D" stroke-width="1" />
+          <rect x="10.5" y="4" width="5" height="20" fill="#F8FAFC" />
+          <rect x="0" y="11.5" width="26" height="4" fill="#F8FAFC" />
+          <path d="M13 4 C 8 -1, 5 3, 10 5 Z" fill="#FFFFFF" />
+          <path d="M13 4 C 18 -1, 21 3, 16 5 Z" fill="#E2E8F0" />
+        </g>
+      </svg>
+    `;
+  }
+
+  function buildChristmasBottomRightSvg() {
+    // Festive Snowman + Christmas Stocking + Gift Box
+    return `
+      <svg viewBox="0 0 138 122" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Cheerful Snowman -->
+        <g transform="translate(86 24)">
+          <!-- Hat -->
+          <rect x="-12" y="1" width="24" height="4" rx="2" fill="#1E293B" />
+          <rect x="-8" y="-11" width="16" height="13" rx="2" fill="#1E293B" />
+          <rect x="-8" y="-2" width="16" height="3" fill="#DC2626" />
+          <!-- Head -->
+          <circle cx="0" cy="18" r="13" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" />
+          <circle cx="-4.5" cy="15.5" r="1.6" fill="#0F172A" />
+          <circle cx="4.5" cy="15.5" r="1.6" fill="#0F172A" />
+          <!-- Carrot nose -->
+          <polygon points="0,18 10,20.5 0,22" fill="#F97316" />
+          <!-- Crimson Scarf -->
+          <rect x="-12" y="28" width="24" height="5.5" rx="2.5" fill="#DC2626" />
+          <path d="M4 32 L 10 47 L 4 48 L -1 33Z" fill="#B91C1C" />
+          <!-- Body -->
+          <circle cx="0" cy="54" r="22" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" />
+          <circle cx="0" cy="46" r="2" fill="#1E293B" />
+          <circle cx="0" cy="54" r="2" fill="#1E293B" />
+          <circle cx="0" cy="62" r="2" fill="#1E293B" />
+          <!-- Twig arms -->
+          <path d="M-20 48 L -34 38" stroke="#78350F" stroke-width="2" stroke-linecap="round" />
+          <path d="M20 48 L 34 38" stroke="#78350F" stroke-width="2" stroke-linecap="round" />
+        </g>
+        <!-- Christmas Stocking -->
+        <g transform="translate(14 54)">
+          <rect x="6" y="0" width="24" height="9" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+          <path d="M9 9 H 27 V 34 C 27 42, 22 48, 12 49 C 4 50, 0 44, 4 38 C 6 35, 9 34, 9 30 Z" fill="#DC2626" stroke="#991B1B" stroke-width="1" />
+          <circle cx="9" cy="43" r="5" fill="#F8FAFC" opacity="0.85" />
+          <path d="M18 16 L 19.3 19.2 L 22.8 19.5 L 20.1 21.8 L 21 25.2 L 18 23.4 L 15 25.2 L 15.9 21.8 L 13.2 19.5 L 16.7 19.2 Z" fill="#FACC15" />
+        </g>
+        <!-- Small Gold-Wrapped Present -->
+        <g transform="translate(38 92)">
+          <rect x="0" y="4" width="24" height="22" rx="3" fill="#EAB308" stroke="#B45309" stroke-width="1" />
+          <rect x="9.5" y="4" width="5" height="22" fill="#DC2626" />
+          <rect x="0" y="12.5" width="24" height="4" fill="#DC2626" />
+        </g>
+      </svg>
+    `;
+  }
+
+  function mountChristmasThemeDecor(parentLayer) {
+    const decor = document.createElement('div');
+    decor.id = 'christmasThemeDecor';
+    decor.className = 'xmas-theme-decor';
+    decor.setAttribute('aria-hidden', 'true');
+
+    const swagCount = window.innerWidth <= 768 ? 4 : Math.max(6, Math.ceil(window.innerWidth / 180));
+    let garlandHtml = '';
+    for (let i = 0; i < swagCount; i++) {
+      garlandHtml += buildChristmasGarlandSwagSvg(i);
+    }
+
+    decor.innerHTML = `
+      <div class="xmas-ambient-glow"></div>
+      <div class="xmas-garland-bar">${garlandHtml}</div>
+      <div class="xmas-corner-top xmas-decor-tl">${buildChristmasTopLeftSvg()}</div>
+      <div class="xmas-corner-top xmas-decor-tr">${buildChristmasTopRightSvg()}</div>
+      <div class="xmas-corner-bottom xmas-decor-bl">${buildChristmasBottomLeftSvg()}</div>
+      <div class="xmas-corner-bottom xmas-decor-br">${buildChristmasBottomRightSvg()}</div>
+    `;
+    parentLayer.appendChild(decor);
+  }
+
+  /* ─── Sitewide New Year Decor Builders (Sky Lanterns & Fireworks — Active ONLY on New Year) ─── */
+  function buildSkyLanternSvg(idx) {
+    const uid = `nyLanternGrad_${idx}`;
+    const palettes = [
+      { top: '#EA580C', mid: '#F59E0B', bot: '#FEF08A', rim: '#B45309' },
+      { top: '#DC2626', mid: '#F97316', bot: '#FDE68A', rim: '#9A3412' },
+      { top: '#D97706', mid: '#FBBF24', bot: '#FEF9C3', rim: '#92400E' },
+    ];
+    const p = palettes[idx % palettes.length];
+    return `
+      <svg viewBox="0 0 44 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="${uid}" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="${p.top}" />
+            <stop offset="55%" stop-color="${p.mid}" />
+            <stop offset="100%" stop-color="${p.bot}" />
+          </linearGradient>
+        </defs>
+        <!-- Lantern paper dome (ফানুস) -->
+        <path d="M12 7 C 16 2, 28 2, 32 7 C 39 16, 40 31, 32 45 H 12 C 4 31, 5 16, 12 7 Z" fill="url(#${uid})" stroke="${p.rim}" stroke-width="1" />
+        <!-- Subtle vertical paper ribs -->
+        <path d="M16 5 C 12 18, 12 32, 16 45" stroke="${p.rim}" stroke-width="0.7" opacity="0.35" />
+        <path d="M28 5 C 32 18, 32 32, 28 45" stroke="${p.rim}" stroke-width="0.7" opacity="0.35" />
+        <!-- Inner glowing core -->
+        <ellipse class="ny-lantern-flame" cx="22" cy="36" rx="7.5" ry="6.5" fill="#FEF9C3" opacity="0.88" />
+        <!-- Bottom bamboo/wire ring & burner flame -->
+        <ellipse cx="22" cy="45.5" rx="10" ry="2.6" fill="#78350F" stroke="${p.rim}" stroke-width="0.8" />
+        <path class="ny-lantern-flame" d="M22 40 C 24 42.5, 24 45.2, 22 46.5 C 20 45.2, 20 42.5, 22 40 Z" fill="#FFFFFF" />
+      </svg>
+    `;
+  }
+
+  function buildFireworkBurstSvg(primaryColor, accentColor) {
+    return `
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Outer starburst rays -->
+        <g stroke="${primaryColor}" stroke-width="2" stroke-linecap="round">
+          <line x1="60" y1="8"  x2="60" y2="30" />
+          <line x1="60" y1="90" x2="60" y2="112" />
+          <line x1="8"  y1="60" x2="30" y2="60" />
+          <line x1="90" y1="60" x2="112" y2="60" />
+          <line x1="23" y1="23" x2="39" y2="39" />
+          <line x1="81" y1="81" x2="97" y2="97" />
+          <line x1="97" y1="23" x2="81" y2="39" />
+          <line x1="39" y1="81" x2="23" y2="97" />
+        </g>
+        <!-- Secondary angled gold/accent rays -->
+        <g stroke="${accentColor}" stroke-width="1.5" stroke-linecap="round" opacity="0.9">
+          <line x1="40" y1="14" x2="48" y2="33" />
+          <line x1="80" y1="14" x2="72" y2="33" />
+          <line x1="14" y1="40" x2="33" y2="48" />
+          <line x1="106" y1="40" x2="87" y2="48" />
+          <line x1="14" y1="80" x2="33" y2="72" />
+          <line x1="106" y1="80" x2="87" y2="72" />
+          <line x1="40" y1="106" x2="48" y2="87" />
+          <line x1="80" y1="106" x2="72" y2="87" />
+        </g>
+        <!-- Outer sparkle tips -->
+        <g fill="${accentColor}">
+          <circle cx="60" cy="6"   r="2.4" />
+          <circle cx="60" cy="114" r="2.4" />
+          <circle cx="6"  cy="60"  r="2.4" />
+          <circle cx="114" cy="60" r="2.4" />
+          <circle cx="20" cy="20"  r="2.2" />
+          <circle cx="100" cy="20" r="2.2" />
+          <circle cx="20" cy="100" r="2.2" />
+          <circle cx="100" cy="100" r="2.2" />
+        </g>
+        <!-- Radiant core -->
+        <circle cx="60" cy="60" r="6" fill="${accentColor}" opacity="0.95" />
+        <circle cx="60" cy="60" r="3" fill="#FFFFFF" />
+      </svg>
+    `;
+  }
+
+  function mountNewYearThemeDecor(parentLayer, reducedMotion) {
+    const decor = document.createElement('div');
+    decor.id = 'newYearThemeDecor';
+    decor.className = 'ny-theme-decor';
+    decor.setAttribute('aria-hidden', 'true');
+
+    const ambient = document.createElement('div');
+    ambient.className = 'ny-ambient-glow';
+    decor.appendChild(ambient);
+
+    if (!reducedMotion) {
+      const frag = document.createDocumentFragment();
+
+      // 1. Floating glowing sky lanterns (ফানুস)
+      const lanternCount = resolveParticleCount(10, 5, 5);
+      for (let i = 0; i < lanternCount; i++) {
+        const lantern = document.createElement('div');
+        lantern.className = 'ny-lantern';
+        const bandWidth = 90 / lanternCount;
+        const x = (5 + i * bandWidth + Math.random() * Math.max(2, bandWidth - 3)).toFixed(1);
+        const size = (window.innerWidth <= 768 ? 22 + Math.random() * 12 : 28 + Math.random() * 16).toFixed(1);
+        const duration = (15 + Math.random() * 10).toFixed(2);
+        const delay = (-Math.random() * Number(duration)).toFixed(2);
+        const drift = ((i % 2 === 0 ? 1 : -1) * (16 + Math.random() * 24)).toFixed(1);
+        const opacity = (0.72 + Math.random() * 0.22).toFixed(2);
+
+        lantern.style.setProperty('--lantern-x', `${x}%`);
+        lantern.style.setProperty('--lantern-size', `${size}px`);
+        lantern.style.setProperty('--lantern-duration', `${duration}s`);
+        lantern.style.setProperty('--lantern-delay', `${delay}s`);
+        lantern.style.setProperty('--lantern-drift', `${drift}px`);
+        lantern.style.setProperty('--lantern-opacity', opacity);
+        lantern.innerHTML = buildSkyLanternSvg(i);
+        frag.appendChild(lantern);
+      }
+
+      // 2. Celebratory starburst fireworks across the upper sky
+      const fireworkSpecs = [
+        { x: '8%',  y: '12%', size: 122, primary: '#FACC15', accent: '#FEF08A', glow: 'rgba(250, 204, 21, 0.7)', duration: 6.2, delay: -0.8 },
+        { x: '82%', y: '14%', size: 126, primary: '#38BDF8', accent: '#FDE047', glow: 'rgba(56, 189, 248, 0.65)', duration: 6.8, delay: -2.9 },
+        { x: '46%', y: '10%', size: 108, primary: '#FB7185', accent: '#FDE68A', glow: 'rgba(251, 113, 133, 0.65)', duration: 7.4, delay: -4.6 },
+        { x: '24%', y: '22%', size: 104, primary: '#C084FC', accent: '#FEF08A', glow: 'rgba(192, 132, 252, 0.6)', duration: 7.8, delay: -1.9 },
+        { x: '70%', y: '24%', size: 112, primary: '#F59E0B', accent: '#FFFFFF', glow: 'rgba(245, 158, 11, 0.65)', duration: 6.6, delay: -5.2 },
+      ];
+      const fwCount = resolveParticleCount(5, 3, 3);
+      for (let f = 0; f < fwCount; f++) {
+        const spec = fireworkSpecs[f];
+        const fw = document.createElement('div');
+        fw.className = 'ny-firework';
+        fw.style.setProperty('--fw-x', spec.x);
+        fw.style.setProperty('--fw-y', spec.y);
+        fw.style.setProperty('--fw-size', `${spec.size}px`);
+        fw.style.setProperty('--fw-glow', spec.glow);
+        fw.style.setProperty('--fw-duration', `${spec.duration}s`);
+        fw.style.setProperty('--fw-delay', `${spec.delay}s`);
+        fw.innerHTML = buildFireworkBurstSvg(spec.primary, spec.accent);
+        frag.appendChild(fw);
+      }
+
+      decor.appendChild(frag);
+    }
+
+    parentLayer.appendChild(decor);
+  }
+
+  /* ─── Sitewide Durga Puja Festival Decor Builders (Active ONLY during Durga Puja dates) ─── */
+  function buildPujaToranSwagSvg() {
+    // Scalloped marigold flowers (গাঁদা ফুল), fresh mango leaves (আমপাতা), crimson tassels & tiny brass bell
+    return `
+      <svg class="puja-toran-swag" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Mango leaves along swag -->
+        <g fill="#15803D" stroke="#14532D" stroke-width="0.6">
+          <path d="M24 9 C 20 17, 23 23, 27 27 C 30 22, 31 15, 24 9Z" />
+          <path d="M56 17 C 52 25, 55 31, 59 35 C 62 30, 63 23, 56 17Z" />
+          <path d="M124 17 C 128 25, 125 31, 121 35 C 118 30, 117 23, 124 17Z" />
+          <path d="M156 9 C 160 17, 157 23, 153 27 C 150 22, 149 15, 156 9Z" />
+        </g>
+        <!-- Crimson-gold cord -->
+        <path d="M0 4 Q 90 30 180 4" stroke="#B91C1C" stroke-width="2" fill="none" />
+        <!-- Saffron-orange & golden-yellow marigold flowers (গাঁদা ফুল) -->
+        <g stroke="#B45309" stroke-width="0.5">
+          <circle cx="10"  cy="7"  r="4.6" fill="#F97316" />
+          <circle cx="24"  cy="11" r="4.8" fill="#FACC15" />
+          <circle cx="40"  cy="15" r="5"   fill="#EA580C" />
+          <circle cx="56"  cy="18" r="4.8" fill="#F59E0B" />
+          <circle cx="73"  cy="20" r="5"   fill="#F97316" />
+          <circle cx="90"  cy="21" r="5.5" fill="#DC2626" stroke="#FDE047" stroke-width="1" />
+          <circle cx="107" cy="20" r="5"   fill="#F97316" />
+          <circle cx="124" cy="18" r="4.8" fill="#F59E0B" />
+          <circle cx="140" cy="15" r="5"   fill="#EA580C" />
+          <circle cx="156" cy="11" r="4.8" fill="#FACC15" />
+          <circle cx="170" cy="7"  r="4.6" fill="#F97316" />
+        </g>
+        <!-- Center hanging brass temple bell & crimson tassel -->
+        <g transform="translate(90 26)">
+          <line x1="0" y1="0" x2="0" y2="4" stroke="#F59E0B" stroke-width="1.2" />
+          <path d="M0 3 C -3.5 5.5, -5 9, -5.5 11.5 H 5.5 C 5 9, 3.5 5.5, 0 3Z" fill="#FACC15" stroke="#B45309" stroke-width="0.7" />
+          <circle cx="0" cy="12.5" r="1.4" fill="#DC2626" />
+        </g>
+      </svg>
+    `;
+  }
+
+  function buildPujaTopLeftSvg() {
+    // Hanging Bengali brass temple bell + Shankha (conch) + crimson marigold tassel
+    return `
+      <svg viewBox="0 0 116 136" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g class="puja-pendulum" style="--puja-swing:5.2s;--puja-delay:0s">
+          <line x1="42" y1="0" x2="42" y2="28" stroke="#D97706" stroke-width="1.6" />
+          <!-- Marigold floral cluster -->
+          <circle cx="42" cy="26" r="7" fill="#F97316" stroke="#B45309" stroke-width="0.8" />
+          <circle cx="34" cy="31" r="5.5" fill="#FACC15" stroke="#B45309" stroke-width="0.7" />
+          <circle cx="50" cy="31" r="5.5" fill="#FACC15" stroke="#B45309" stroke-width="0.7" />
+          <!-- Brass Temple Bell (ঘণ্টা) -->
+          <path d="M42 36 C 28 45, 22 64, 19 78 H 65 C 62 64, 56 45, 42 36Z" fill="#F59E0B" stroke="#92400E" stroke-width="1.3" />
+          <path d="M24 68 H 60" stroke="#FEF08A" stroke-width="1.6" opacity="0.8" />
+          <ellipse cx="42" cy="78" rx="23" ry="4.5" fill="#D97706" stroke="#92400E" stroke-width="1.1" />
+          <circle cx="42" cy="83" r="4" fill="#B45309" />
+          <!-- Crimson Puja tassel below bell -->
+          <path d="M42 87 L 36 108 H 48 Z" fill="#DC2626" stroke="#991B1B" stroke-width="0.8" />
+          <circle cx="42" cy="89" r="3" fill="#FDE047" />
+        </g>
+        <!-- Hanging Marigold & Red Bead Strand -->
+        <g class="puja-pendulum" style="--puja-swing:5.8s;--puja-delay:-1.4s">
+          <line x1="86" y1="0" x2="86" y2="96" stroke="#DC2626" stroke-width="1.2" />
+          <circle cx="86" cy="24" r="5.5" fill="#F97316" stroke="#B45309" stroke-width="0.6" />
+          <circle cx="86" cy="38" r="5.2" fill="#FACC15" stroke="#B45309" stroke-width="0.6" />
+          <circle cx="86" cy="52" r="5.5" fill="#EA580C" stroke="#B45309" stroke-width="0.6" />
+          <circle cx="86" cy="66" r="5.2" fill="#FACC15" stroke="#B45309" stroke-width="0.6" />
+          <path d="M86 73 L 80 94 H 92 Z" fill="#B91C1C" />
+          <circle cx="86" cy="75" r="2.8" fill="#FDE047" />
+        </g>
+      </svg>
+    `;
+  }
+
+  function buildPujaTopRightSvg() {
+    // Respectful Maa Durga Trinetra & Sacred Lotus Medallion in Red/White/Gold Alpana Halo
+    return `
+      <svg viewBox="0 0 116 136" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g class="puja-pendulum" style="--puja-swing:5.5s;--puja-delay:-0.9s">
+          <line x1="66" y1="0" x2="66" y2="20" stroke="#D97706" stroke-width="1.6" />
+          <!-- Ornate Red & Gold Medallion -->
+          <circle cx="66" cy="54" r="33" fill="#7F1D1D" stroke="#F59E0B" stroke-width="2" />
+          <circle cx="66" cy="54" r="28" stroke="#FEF08A" stroke-width="1" stroke-dasharray="3 3" opacity="0.85" />
+          <!-- Stylized Trishul Crown -->
+          <path d="M66 27 V 38" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M60 30 C 60 34.5, 63 36, 66 36 C 69 36, 72 34.5, 72 30" stroke="#FDE047" stroke-width="1.6" stroke-linecap="round" />
+          <!-- Respectful Trinetra (Third Eye) -->
+          <path d="M66 38 C 68 41, 68 44.5, 66 47 C 64 44.5, 64 41, 66 38Z" fill="#FEF08A" />
+          <circle cx="66" cy="42.5" r="1.6" fill="#DC2626" />
+          <!-- Graceful Maa Durga Eyes -->
+          <path d="M46 53 C 51 48, 57 48, 62 53 C 57 57, 51 57, 46 53Z" fill="#FFFFFF" stroke="#18181B" stroke-width="1.1" />
+          <circle cx="54" cy="52.8" r="2.5" fill="#18181B" />
+          <path d="M70 53 C 75 48, 81 48, 86 53 C 81 57, 75 57, 70 53Z" fill="#FFFFFF" stroke="#18181B" stroke-width="1.1" />
+          <circle cx="78" cy="52.8" r="2.5" fill="#18181B" />
+          <!-- Blooming Sacred Lotus -->
+          <path d="M66 61 C 70 67, 70 73, 66 78 C 62 73, 62 67, 66 61Z" fill="#FDA4AF" />
+          <path d="M54 66 C 59 67, 62 71, 64 77 C 57 76, 54 71, 54 66Z" fill="#FB7185" />
+          <path d="M78 66 C 73 67, 70 71, 68 77 C 75 76, 78 71, 78 66Z" fill="#FB7185" />
+          <!-- Crimson tassel -->
+          <path d="M66 88 L 60 112 H 72 Z" fill="#DC2626" stroke="#991B1B" stroke-width="0.8" />
+          <circle cx="66" cy="91" r="3.2" fill="#FACC15" />
+        </g>
+        <!-- Left marigold strand -->
+        <g class="puja-pendulum" style="--puja-swing:4.9s;--puja-delay:-2.1s">
+          <line x1="22" y1="0" x2="22" y2="78" stroke="#DC2626" stroke-width="1.2" />
+          <circle cx="22" cy="24" r="5" fill="#FACC15" stroke="#B45309" stroke-width="0.6" />
+          <circle cx="22" cy="38" r="5.2" fill="#F97316" stroke="#B45309" stroke-width="0.6" />
+          <circle cx="22" cy="52" r="5" fill="#FACC15" stroke="#B45309" stroke-width="0.6" />
+          <path d="M22 59 L 17 77 H 27 Z" fill="#B91C1C" />
+        </g>
+      </svg>
+    `;
+  }
+
+  function buildPujaBottomLeftSvg() {
+    // Glowing Terracotta Clay Diya (মাটির প্রদীপ) + Sacred Pink Lotus on Alpana Base
+    return `
+      <svg viewBox="0 0 130 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Soft glowing halo around flame -->
+        <circle cx="52" cy="32" r="22" fill="#FACC15" opacity="0.16" />
+        <!-- Sacred Pink Lotus beside Diya -->
+        <g transform="translate(92 48)">
+          <path d="M0 0 C 5 8, 5 16, 0 22 C -5 16, -5 8, 0 0Z" fill="#FDA4AF" stroke="#E11D48" stroke-width="0.6" />
+          <path d="M-12 6 C -6 8, -3 13, -1 22 C -8 20, -12 14, -12 6Z" fill="#FB7185" stroke="#BE123C" stroke-width="0.6" />
+          <path d="M12 6 C 6 8, 3 13, 1 22 C 8 20, 12 14, 12 6Z" fill="#FB7185" stroke="#BE123C" stroke-width="0.6" />
+          <path d="M-20 14 C -13 14, -8 18, -3 22 C -11 23, -17 20, -20 14Z" fill="#F43F5E" />
+          <path d="M20 14 C 13 14, 8 18, 3 22 C 11 23, 17 20, 20 14Z" fill="#F43F5E" />
+          <ellipse cx="0" cy="24" rx="22" ry="3.5" fill="#15803D" opacity="0.85" />
+        </g>
+        <!-- Flickering Diya Flame -->
+        <g class="puja-diya-flame" transform="translate(52 44)">
+          <path d="M0 -24 C 8 -13, 8 -4, 0 0 C -8 -4, -8 -13, 0 -24Z" fill="#F97316" />
+          <path d="M0 -18 C 5 -10, 5 -3, 0 0 C -5 -3, -5 -10, 0 -18Z" fill="#FDE047" />
+          <path d="M0 -10 C 2.4 -6, 2.4 -2, 0 0 C -2.4 -2, -2.4 -6, 0 -10Z" fill="#FFFFFF" />
+        </g>
+        <!-- Terracotta Clay Diya (প্রদীপ) -->
+        <path d="M16 48 Q 52 38 88 48 C 80 68, 68 74, 52 74 C 36 74, 24 68, 16 48Z" fill="#B45309" stroke="#78350F" stroke-width="1.4" />
+        <path d="M24 52 Q 52 60 80 52" stroke="#FACC15" stroke-width="1.6" stroke-dasharray="4 3" fill="none" />
+        <ellipse cx="52" cy="75" rx="22" ry="4" fill="#78350F" opacity="0.7" />
+      </svg>
+    `;
+  }
+
+  function buildPujaBottomRightSvg() {
+    // Traditional Bengali Dhak (ঢাক drum with kathi sticks) + Glowing Clay Diya
+    return `
+      <svg viewBox="0 0 136 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Traditional Bengali Dhak (ঢাক) tilted festively -->
+        <g transform="translate(76 48) rotate(-14)">
+          <!-- Drum body -->
+          <path d="M-28 -16 C -10 -22, 10 -22, 28 -16 L 24 18 C 8 23, -8 23, -24 18 Z" fill="#B91C1C" stroke="#7F1D1D" stroke-width="1.3" />
+          <!-- Rope lacing (traditional crisscrossed chords) -->
+          <path d="M-22 -16 L -12 18 L 0 -18 L 12 18 L 22 -16" stroke="#FEF3C7" stroke-width="1.6" fill="none" opacity="0.92" />
+          <path d="M-16 18 L -6 -18 L 6 18 L 16 -18" stroke="#FDE047" stroke-width="1.2" fill="none" opacity="0.8" />
+          <!-- Drum heads -->
+          <ellipse cx="-26" cy="1" rx="7" ry="17.5" fill="#FEF3C7" stroke="#92400E" stroke-width="1.3" />
+          <ellipse cx="-26" cy="1" rx="3.2" ry="8" fill="#DC2626" opacity="0.75" />
+          <ellipse cx="26"  cy="1" rx="6.5" ry="17" fill="#FDE68A" stroke="#92400E" stroke-width="1.3" />
+          <!-- Decorative red & white feathers / plume -->
+          <path d="M-8 -19 C -14 -32, -6 -38, 0 -22Z" fill="#F8FAFC" opacity="0.9" />
+          <path d="M2 -20 C 4 -34, 14 -36, 10 -20Z" fill="#FACC15" opacity="0.9" />
+          <!-- Two slender Dhak Kathi (bamboo drumsticks) -->
+          <line x1="-38" y1="-22" x2="-16" y2="12" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="-22" y1="-26" x2="-34" y2="12" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+        <!-- Small glowing Clay Diya beside Dhak -->
+        <circle cx="28" cy="54" r="14" fill="#FACC15" opacity="0.16" />
+        <g class="puja-diya-flame" transform="translate(28 64)">
+          <path d="M0 -18 C 6 -9, 6 -3, 0 0 C -6 -3, -6 -9, 0 -18Z" fill="#F97316" />
+          <path d="M0 -13 C 3.5 -7, 3.5 -2, 0 0 C -3.5 -2, -3.5 -7, 0 -13Z" fill="#FDE047" />
+        </g>
+        <path d="M6 67 Q 28 60 50 67 C 45 80, 38 85, 28 85 C 18 85, 11 80, 6 67Z" fill="#B45309" stroke="#78350F" stroke-width="1.2" />
+        <path d="M12 70 Q 28 75 44 70" stroke="#FACC15" stroke-width="1.3" stroke-dasharray="3 2" fill="none" />
+      </svg>
+    `;
+  }
+
+  function buildShiuliFlowerSvg() {
+    // Iconic Bengali Shiuli flower (শিউলি ফুল): 6 snow-white petals + bright coral-orange center/stem
+    return `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.45">
+          <ellipse cx="12" cy="5.2" rx="2.4" ry="4.4" />
+          <ellipse cx="12" cy="18.8" rx="2.4" ry="4.4" />
+          <ellipse cx="6.2" cy="8.6" rx="2.4" ry="4.4" transform="rotate(-60 6.2 8.6)" />
+          <ellipse cx="17.8" cy="15.4" rx="2.4" ry="4.4" transform="rotate(-60 17.8 15.4)" />
+          <ellipse cx="17.8" cy="8.6" rx="2.4" ry="4.4" transform="rotate(60 17.8 8.6)" />
+          <ellipse cx="6.2" cy="15.4" rx="2.4" ry="4.4" transform="rotate(60 6.2 15.4)" />
+        </g>
+        <!-- Signature orange-coral Shiuli center tube -->
+        <circle cx="12" cy="12" r="2.7" fill="#EA580C" />
+        <circle cx="12" cy="12" r="1.2" fill="#FDE047" />
+      </svg>
+    `;
+  }
+
+  function mountDurgaPujaThemeDecor(parentLayer, reducedMotion) {
+    const decor = document.createElement('div');
+    decor.id = 'durgaPujaThemeDecor';
+    decor.className = 'puja-theme-decor';
+    decor.setAttribute('aria-hidden', 'true');
+
+    const swagCount = window.innerWidth <= 768 ? 4 : Math.max(6, Math.ceil(window.innerWidth / 180));
+    let toranHtml = '';
+    for (let i = 0; i < swagCount; i++) {
+      toranHtml += buildPujaToranSwagSvg();
+    }
+
+    decor.innerHTML = `
+      <div class="puja-toran-bar">${toranHtml}</div>
+      <div class="puja-corner-top puja-decor-tl">${buildPujaTopLeftSvg()}</div>
+      <div class="puja-corner-top puja-decor-tr">${buildPujaTopRightSvg()}</div>
+      <div class="puja-corner-bottom puja-decor-bl">${buildPujaBottomLeftSvg()}</div>
+      <div class="puja-corner-bottom puja-decor-br">${buildPujaBottomRightSvg()}</div>
+    `;
+
+    if (!reducedMotion) {
+      const shiuliCount = resolveParticleCount(16, 8, 6);
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < shiuliCount; i++) {
+        const flower = document.createElement('span');
+        flower.className = 'puja-shiuli';
+        const size = (13 + Math.random() * 7).toFixed(1);
+        const x = (Math.random() * 98).toFixed(1);
+        const duration = (11 + Math.random() * 9).toFixed(2);
+        const delay = (-Math.random() * Number(duration)).toFixed(2);
+        const drift = ((i % 2 === 0 ? 1 : -1) * (16 + Math.random() * 26)).toFixed(1);
+        const opacity = (0.58 + Math.random() * 0.34).toFixed(2);
+
+        flower.style.setProperty('--shiuli-size', `${size}px`);
+        flower.style.setProperty('--shiuli-x', `${x}%`);
+        flower.style.setProperty('--shiuli-duration', `${duration}s`);
+        flower.style.setProperty('--shiuli-delay', `${delay}s`);
+        flower.style.setProperty('--shiuli-drift', `${drift}px`);
+        flower.style.setProperty('--shiuli-opacity', opacity);
+        flower.innerHTML = buildShiuliFlowerSvg();
+        frag.appendChild(flower);
+      }
+      decor.appendChild(frag);
+    }
+
+    parentLayer.appendChild(decor);
+  }
+
+  /* ─── Sitewide Pohela Boishakh Decor Builders (Lal-Shada Folk Motifs — Active ONLY April 14–15) ─── */
+  function buildBoishakhBuntingSwagSvg() {
+    // Traditional Red & White (লাল-সাদা) Bengali New Year bunting with alpana dots & pompoms
+    return `
+      <svg class="boishakh-bunting-swag" viewBox="0 0 180 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Scalloped red-white festive string -->
+        <path d="M0 3 Q 90 16 180 3" stroke="#DC2626" stroke-width="1.8" fill="none" />
+        <!-- Alternating Lal-Shada folk triangular pennants with alpana dot motifs -->
+        <polygon points="8,5 32,7 20,27" fill="#DC2626" stroke="#991B1B" stroke-width="0.7" />
+        <circle cx="20" cy="14" r="2.2" fill="#FFFFFF" />
+        <circle cx="20" cy="20" r="1.2" fill="#FDE047" />
+
+        <polygon points="36,8 60,10 48,30" fill="#F8FAFC" stroke="#DC2626" stroke-width="0.9" />
+        <circle cx="48" cy="17" r="2.4" fill="#DC2626" />
+        <circle cx="48" cy="23" r="1.2" fill="#DC2626" />
+
+        <polygon points="64,10 88,11 76,32" fill="#DC2626" stroke="#991B1B" stroke-width="0.7" />
+        <circle cx="76" cy="19" r="2.2" fill="#FFFFFF" />
+        <circle cx="76" cy="25" r="1.2" fill="#FDE047" />
+
+        <polygon points="92,11 116,10 104,32" fill="#F8FAFC" stroke="#DC2626" stroke-width="0.9" />
+        <circle cx="104" cy="19" r="2.4" fill="#DC2626" />
+        <circle cx="104" cy="25" r="1.2" fill="#DC2626" />
+
+        <polygon points="120,10 144,8 132,30" fill="#DC2626" stroke="#991B1B" stroke-width="0.7" />
+        <circle cx="132" cy="17" r="2.2" fill="#FFFFFF" />
+        <circle cx="132" cy="23" r="1.2" fill="#FDE047" />
+
+        <polygon points="148,7 172,5 160,27" fill="#F8FAFC" stroke="#DC2626" stroke-width="0.9" />
+        <circle cx="160" cy="14" r="2.4" fill="#DC2626" />
+        <circle cx="160" cy="20" r="1.2" fill="#DC2626" />
+
+        <!-- Tiny festive pompom tassels at tips -->
+        <circle cx="20"  cy="28.5" r="1.7" fill="#F8FAFC" />
+        <circle cx="48"  cy="31.5" r="1.7" fill="#DC2626" />
+        <circle cx="76"  cy="33.5" r="1.7" fill="#F8FAFC" />
+        <circle cx="104" cy="33.5" r="1.7" fill="#DC2626" />
+        <circle cx="132" cy="31.5" r="1.7" fill="#F8FAFC" />
+        <circle cx="160" cy="28.5" r="1.7" fill="#DC2626" />
+      </svg>
+    `;
+  }
+
+  function buildBoishakhFolkOwlSvg() {
+    // Iconic Mangal Shobhajatra Bengali Folk Owl (লক্ষ্মী প্যাঁচা) in Lal-Shada & Mustard-Gold
+    return `
+      <svg viewBox="0 0 116 132" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g class="boishakh-pendulum" style="--bsk-swing:5.2s;--bsk-delay:0s">
+          <line x1="56" y1="0" x2="56" y2="20" stroke="#DC2626" stroke-width="1.6" />
+          <!-- Ear tufts -->
+          <polygon points="28,28 36,16 44,26" fill="#DC2626" stroke="#991B1B" stroke-width="1" />
+          <polygon points="84,28 76,16 68,26" fill="#DC2626" stroke="#991B1B" stroke-width="1" />
+          <!-- Folk Owl Rounded Body -->
+          <ellipse cx="56" cy="64" rx="34" ry="40" fill="#F8FAFC" stroke="#DC2626" stroke-width="2.2" />
+          <!-- Red folk forehead crown & wings -->
+          <path d="M24 54 C 16 66, 20 84, 30 92 C 34 78, 32 64, 24 54Z" fill="#DC2626" stroke="#991B1B" stroke-width="1" />
+          <path d="M88 54 C 96 66, 92 84, 82 92 C 78 78, 80 64, 88 54Z" fill="#DC2626" stroke="#991B1B" stroke-width="1" />
+          <path d="M36 28 Q 56 20 76 28 Q 56 36 36 28Z" fill="#F59E0B" />
+          <!-- Iconic Big Expressive Folk Owl Eyes -->
+          <circle cx="43" cy="48" r="11.5" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" />
+          <circle cx="69" cy="48" r="11.5" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" />
+          <circle cx="43" cy="48" r="6" fill="#0F172A" />
+          <circle cx="69" cy="48" r="6" fill="#0F172A" />
+          <circle cx="41" cy="45.8" r="2" fill="#FFFFFF" />
+          <circle cx="67" cy="45.8" r="2" fill="#FFFFFF" />
+          <!-- Mustard-gold folk beak -->
+          <polygon points="56,53 50,62 56,68 62,62" fill="#F59E0B" stroke="#B45309" stroke-width="0.9" />
+          <!-- Traditional Lal-Shada Alpana chest scallops -->
+          <path d="M38 76 Q 47 84 56 76 Q 65 84 74 76" stroke="#DC2626" stroke-width="1.8" fill="none" />
+          <path d="M42 86 Q 56 94 70 86" stroke="#F59E0B" stroke-width="1.8" fill="none" />
+          <circle cx="56" cy="82" r="2.2" fill="#DC2626" />
+          <!-- Red festive tassel below -->
+          <path d="M56 104 L 49 124 H 63 Z" fill="#DC2626" stroke="#991B1B" stroke-width="0.8" />
+          <circle cx="56" cy="107" r="3.2" fill="#F8FAFC" stroke="#DC2626" stroke-width="1" />
+        </g>
+      </svg>
+    `;
+  }
+
+  function buildBoishakhHandFanSvg() {
+    // Traditional Woven Bengali Hand Fan (হাতপাখা) in Lal-Shada & Mustard-Gold
+    return `
+      <svg viewBox="0 0 116 132" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g class="boishakh-pendulum" style="--bsk-swing:4.9s;--bsk-delay:-1.3s">
+          <line x1="60" y1="0" x2="60" y2="18" stroke="#DC2626" stroke-width="1.5" />
+          <!-- Woven Circular Fan Body -->
+          <g transform="translate(60 56) rotate(-14)">
+            <circle cx="0" cy="0" r="36" fill="#F8FAFC" stroke="#DC2626" stroke-width="3" />
+            <!-- Scalloped red & gold border weave -->
+            <circle cx="0" cy="0" r="30" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 4" />
+            <circle cx="0" cy="0" r="22" fill="#DC2626" />
+            <!-- White Alpana lotus inside fan -->
+            <g fill="#FFFFFF">
+              <path d="M0 -18 C 3.5 -10, 3.5 -5, 0 0 C -3.5 -5, -3.5 -10, 0 -18Z" />
+              <path d="M0 18 C 3.5 10, 3.5 5, 0 0 C -3.5 5, -3.5 10, 0 18Z" />
+              <path d="M-18 0 C -10 -3.5, -5 -3.5, 0 0 C -5 3.5, -10 3.5, -18 0Z" />
+              <path d="M18 0 C 10 -3.5, 5 -3.5, 0 0 C 5 3.5, 10 3.5, 18 0Z" />
+            </g>
+            <circle cx="0" cy="0" r="5" fill="#FDE047" stroke="#991B1B" stroke-width="1" />
+            <!-- Bamboo Handle -->
+            <rect x="-3.5" y="34" width="7" height="34" rx="3.5" fill="#D97706" stroke="#92400E" stroke-width="1" />
+            <path d="M-3.5 44 H 3.5 M-3.5 52 H 3.5" stroke="#DC2626" stroke-width="2" />
+            <!-- Ribbon bow on handle -->
+            <path d="M0 36 C -10 30, -14 39, -5 42 L 0 38Z" fill="#DC2626" />
+            <path d="M0 36 C 10 30, 14 39, 5 42 L 0 38Z" fill="#EF4444" />
+          </g>
+        </g>
+      </svg>
+    `;
+  }
+
+  function buildBoishakhBottomLeftSvg() {
+    // Traditional Bengali Ektara (একতারা) + Lal-Shada Alpana Semicircle
+    return `
+      <svg viewBox="0 0 132 126" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Lal-Shada Alpana Floor Arc -->
+        <g opacity="0.88">
+          <path d="M6 122 A 58 58 0 0 1 122 122" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 4" fill="rgba(220,38,38,0.08)" />
+          <path d="M22 122 A 42 42 0 0 1 106 122" stroke="#F8FAFC" stroke-width="1.8" fill="none" />
+          <path d="M38 122 A 26 26 0 0 1 90 122" stroke="#DC2626" stroke-width="1.6" fill="none" />
+          <circle cx="64" cy="70" r="2.6" fill="#F8FAFC" />
+          <circle cx="28" cy="84" r="2.4" fill="#DC2626" />
+          <circle cx="100" cy="84" r="2.4" fill="#DC2626" />
+        </g>
+        <!-- Classic Bengali Ektara (একতারা) tilted gracefully -->
+        <g transform="translate(56 76) rotate(18)">
+          <!-- Split bamboo neck -->
+          <path d="M-8 10 L -3 -54 H 3 L 8 10" stroke="#D97706" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          <!-- Tuning peg & red festive ribbon -->
+          <line x1="-10" y1="-44" x2="11" y2="-44" stroke="#92400E" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M2 -38 C 14 -36, 18 -26, 24 -22" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M2 -36 C 12 -30, 14 -20, 18 -14" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="round" />
+          <!-- Single taut string -->
+          <line x1="0" y1="-44" x2="0" y2="24" stroke="#FEF08A" stroke-width="1.2" />
+          <!-- Gourd resonator body -->
+          <ellipse cx="0" cy="24" rx="18" ry="15" fill="#B45309" stroke="#78350F" stroke-width="1.5" />
+          <ellipse cx="0" cy="24" rx="12" ry="9.5" fill="#FEF3C7" stroke="#DC2626" stroke-width="1.2" />
+          <circle cx="0" cy="24" r="3" fill="#DC2626" />
+        </g>
+      </svg>
+    `;
+  }
+
+  function buildBoishakhBottomRightSvg() {
+    // Traditional Bengali Mangal Ghat (মঙ্গল ঘট) with Mango Leaves, Coconut & Lal-Shada Alpana
+    return `
+      <svg viewBox="0 0 130 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Lal-Shada Alpana Arc behind Mangal Ghat -->
+        <g opacity="0.86">
+          <path d="M10 112 A 54 54 0 0 1 118 112" stroke="#F8FAFC" stroke-width="1.8" stroke-dasharray="4 4" fill="rgba(220,38,38,0.08)" />
+          <path d="M24 112 A 40 40 0 0 1 104 112" stroke="#DC2626" stroke-width="1.8" fill="none" />
+        </g>
+        <!-- Fresh Green Mango Leaves (আমপাতা) Fan -->
+        <g transform="translate(66 44)" fill="#15803D" stroke="#14532D" stroke-width="0.8">
+          <path d="M0 4 C -18 -2, -28 -12, -32 -22 C -18 -20, -6 -10, 0 4Z" />
+          <path d="M0 4 C -12 -10, -14 -24, -12 -34 C -4 -24, 0 -12, 0 4Z" fill="#16A34A" />
+          <path d="M0 4 C 12 -10, 14 -24, 12 -34 C 4 -24, 0 -12, 0 4Z" fill="#16A34A" />
+          <path d="M0 4 C 18 -2, 28 -12, 32 -22 C 18 -20, 6 -10, 0 4Z" />
+        </g>
+        <!-- Tender Coconut on top -->
+        <ellipse cx="66" cy="36" rx="13" ry="15" fill="#92400E" stroke="#78350F" stroke-width="1.2" />
+        <path d="M62 24 C 66 28, 70 28, 72 24" stroke="#F8FAFC" stroke-width="1.2" opacity="0.6" />
+        <!-- Terracotta Mangal Ghat (মঙ্গল ঘট) painted in Red & White folk patterns -->
+        <path d="M46 48 H 86 L 80 56 C 94 64, 96 88, 82 104 H 50 C 36 88, 38 64, 52 56 Z" fill="#DC2626" stroke="#991B1B" stroke-width="1.5" />
+        <!-- Traditional White Alpana collar & folk motifs on pot -->
+        <path d="M51 58 Q 66 64 81 58" stroke="#FFFFFF" stroke-width="2.2" fill="none" />
+        <path d="M44 76 Q 55 70 66 76 Q 77 70 88 76" stroke="#FFFFFF" stroke-width="1.8" fill="none" />
+        <path d="M46 88 Q 66 94 86 88" stroke="#FDE047" stroke-width="1.6" stroke-dasharray="4 3" fill="none" />
+        <!-- Sacred white & gold dot cluster in center of pot -->
+        <circle cx="66" cy="80" r="3" fill="#FFFFFF" />
+        <circle cx="58" cy="81" r="1.8" fill="#FDE047" />
+        <circle cx="74" cy="81" r="1.8" fill="#FDE047" />
+        <!-- Base -->
+        <ellipse cx="66" cy="105" rx="22" ry="4" fill="#991B1B" />
+      </svg>
+    `;
+  }
+
+  function mountBoishakhThemeDecor(parentLayer, reducedMotion) {
+    const decor = document.createElement('div');
+    decor.id = 'boishakhThemeDecor';
+    decor.className = 'boishakh-theme-decor';
+    decor.setAttribute('aria-hidden', 'true');
+
+    const swagCount = window.innerWidth <= 768 ? 4 : Math.max(6, Math.ceil(window.innerWidth / 180));
+    let buntingHtml = '';
+    for (let i = 0; i < swagCount; i++) {
+      buntingHtml += buildBoishakhBuntingSwagSvg();
+    }
+
+    decor.innerHTML = `
+      <div class="boishakh-bunting-bar">${buntingHtml}</div>
+      <div class="boishakh-corner-top boishakh-decor-tl">${buildBoishakhFolkOwlSvg()}</div>
+      <div class="boishakh-corner-top boishakh-decor-tr">${buildBoishakhHandFanSvg()}</div>
+      <div class="boishakh-corner-bottom boishakh-decor-bl">${buildBoishakhBottomLeftSvg()}</div>
+      <div class="boishakh-corner-bottom boishakh-decor-br">${buildBoishakhBottomRightSvg()}</div>
+    `;
+
+    if (!reducedMotion) {
+      const petalColors = ['#DC2626', '#FFFFFF', '#EF4444', '#FEF2F2', '#F59E0B'];
+      const petalCount = resolveParticleCount(14, 7, 6);
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'boishakh-petal';
+        const size = (8.5 + Math.random() * 5).toFixed(1);
+        const x = (Math.random() * 98).toFixed(1);
+        const duration = (10 + Math.random() * 8.5).toFixed(2);
+        const delay = (-Math.random() * Number(duration)).toFixed(2);
+        const drift = ((i % 2 === 0 ? 1 : -1) * (16 + Math.random() * 28)).toFixed(1);
+        const opacity = (0.55 + Math.random() * 0.35).toFixed(2);
+
+        petal.style.setProperty('--bp-size', `${size}px`);
+        petal.style.setProperty('--bp-x', `${x}%`);
+        petal.style.setProperty('--bp-duration', `${duration}s`);
+        petal.style.setProperty('--bp-delay', `${delay}s`);
+        petal.style.setProperty('--bp-drift', `${drift}px`);
+        petal.style.setProperty('--bp-opacity', opacity);
+        petal.style.setProperty('--bp-color', petalColors[i % petalColors.length]);
+        frag.appendChild(petal);
+      }
+      decor.appendChild(frag);
+    }
+
+    parentLayer.appendChild(decor);
+  }
+
+  function mountSeasonLayer(seasonId, isDurgaPujaPeak, isChristmasDecor, isNewYearDecor, isBoishakhDecor) {
     teardownSeasonLayer();
     if (!CONFIG.seasons || !CONFIG.seasons.enabled) return;
 
@@ -388,21 +1243,28 @@
     const def = CONFIG.seasons.definitions[effectiveSeason];
     if (!def) return;
 
+    const hasHolidayDecor = Boolean(isDurgaPujaPeak || isChristmasDecor || isNewYearDecor || isBoishakhDecor);
+
+    // Summer has no seasonal visual effect; skip creating a DOM layer unless a holiday decor (e.g. Pohela Boishakh) is active
+    if (effectiveSeason === 'summer' && !hasHolidayDecor) {
+      document.documentElement.setAttribute('data-season', effectiveSeason);
+      return;
+    }
+
     const layer = document.createElement('div');
     layer.id = 'bangladeshSeasonLayer';
     layer.className = `bd-season-layer season-${effectiveSeason}`;
     if (isDurgaPujaPeak) layer.classList.add('is-durga-puja-peak');
+    if (isChristmasDecor) layer.classList.add('is-christmas-decor');
+    if (isNewYearDecor) layer.classList.add('is-new-year-decor');
+    if (isBoishakhDecor) layer.classList.add('is-boishakh-decor');
     layer.setAttribute('aria-hidden', 'true');
     layer.setAttribute('data-season-id', effectiveSeason);
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (effectiveSeason === 'summer') {
-      // Warm golden sunlight — strictly NO falling particles
-      layer.innerHTML = `
-        <div class="season-summer-glow"></div>
-        <div class="summer-sunbeams"></div>
-      `;
+      // No seasonal visual effect in Summer (only holiday decor such as Pohela Boishakh when active)
     } else if (effectiveSeason === 'rainy') {
       const ambient = document.createElement('div');
       ambient.className = 'season-rainy-ambient';
@@ -553,11 +1415,33 @@
       }
     }
 
+    if (isDurgaPujaPeak) {
+      mountDurgaPujaThemeDecor(layer, reducedMotion);
+    }
+    if (isChristmasDecor) {
+      mountChristmasThemeDecor(layer);
+    }
+    if (isNewYearDecor) {
+      mountNewYearThemeDecor(layer, reducedMotion);
+    }
+    if (isBoishakhDecor) {
+      mountBoishakhThemeDecor(layer, reducedMotion);
+    }
+
     document.body.prepend(layer);
     seasonLayerEl = layer;
     document.documentElement.setAttribute('data-season', effectiveSeason);
     if (isDurgaPujaPeak) {
       document.documentElement.setAttribute('data-durga-puja-peak', 'true');
+    }
+    if (isChristmasDecor) {
+      document.documentElement.setAttribute('data-christmas-decor', 'true');
+    }
+    if (isNewYearDecor) {
+      document.documentElement.setAttribute('data-new-year-decor', 'true');
+    }
+    if (isBoishakhDecor) {
+      document.documentElement.setAttribute('data-boishakh-decor', 'true');
     }
   }
 
@@ -934,9 +1818,12 @@
     const dhakaDate = resolveCurrentDhakaDate();
     const bengaliDate = toBengaliCalendarDate(dhakaDate);
     const durgaPujaPeak = isDurgaPujaActiveOn(dhakaDate);
+    const christmasDecor = isChristmasDecorActiveOn(dhakaDate);
+    const newYearDecor = isNewYearDecorActiveOn(dhakaDate);
+    const boishakhDecor = isBoishakhDecorActiveOn(dhakaDate);
 
-    // 1. Mount exactly one seasonal layer on all pages (independent of popup visibility)
-    mountSeasonLayer(bengaliDate.seasonId, durgaPujaPeak);
+    // 1. Mount exactly one seasonal layer on all pages (plus holiday decor when active)
+    mountSeasonLayer(bengaliDate.seasonId, durgaPujaPeak, christmasDecor, newYearDecor, boishakhDecor);
 
     // 2. Popups (MNP Phone Notice + all 7 Annual Celebrations) appear ONLY on the homepage
     if (!isHomePage()) return;
@@ -973,7 +1860,13 @@
   reducedMotionMq.addEventListener('change', () => {
     const dhakaDate = resolveCurrentDhakaDate();
     const bengaliDate = toBengaliCalendarDate(dhakaDate);
-    mountSeasonLayer(bengaliDate.seasonId, isDurgaPujaActiveOn(dhakaDate));
+    mountSeasonLayer(
+      bengaliDate.seasonId,
+      isDurgaPujaActiveOn(dhakaDate),
+      isChristmasDecorActiveOn(dhakaDate),
+      isNewYearDecorActiveOn(dhakaDate),
+      isBoishakhDecorActiveOn(dhakaDate)
+    );
   });
 
   /* ─── Controlled Date Simulation & Inspection API (for testing without altering production config) ─── */
@@ -997,11 +1890,17 @@
     const dhakaDate = resolveCurrentDhakaDate();
     const bengaliDate = toBengaliCalendarDate(dhakaDate);
     const durgaPujaPeak = isDurgaPujaActiveOn(dhakaDate);
+    const christmasDecorActive = isChristmasDecorActiveOn(dhakaDate);
+    const newYearDecorActive = isNewYearDecorActiveOn(dhakaDate);
+    const boishakhDecorActive = isBoishakhDecorActiveOn(dhakaDate);
     return {
       isHomePage: isHomePage(),
       dhakaDate,
       bengaliDate,
       durgaPujaPeak,
+      christmasDecorActive,
+      newYearDecorActive,
+      boishakhDecorActive,
       activeSeasonLayer: seasonLayerEl ? seasonLayerEl.getAttribute('data-season-id') : null,
       activeSeasonCount: document.querySelectorAll('.bd-season-layer').length,
       eligibleCelebrations: getEligibleCelebrations(dhakaDate).map((c) => c.id),
@@ -1015,6 +1914,9 @@
     getDhakaCalendarDate,
     toBengaliCalendarDate,
     isDurgaPujaActiveOn,
+    isChristmasDecorActiveOn,
+    isNewYearDecorActiveOn,
+    isBoishakhDecorActiveOn,
     getCelebrationDailyStorageKey,
     simulateDate,
     resetSimulation,

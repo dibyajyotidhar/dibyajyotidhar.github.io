@@ -17,48 +17,8 @@
 
 /* ═══════════════════════════════════════════════════════
    1. SUMMER — গ্রীষ্ম (বৈশাখ – জ্যৈষ্ঠ)
-   Warm, bright, peaceful golden sunlight — NO falling particles
+   Clean default portfolio theme — no seasonal visual effect.
 ═══════════════════════════════════════════════════════ */
-.season-summer-glow {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 55% 42% at 88% -6%, rgba(251, 191, 36, 0.14), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 12% 8%, rgba(253, 224, 71, 0.06), transparent 65%);
-}
-
-[data-theme="light"] .season-summer-glow {
-  background:
-    radial-gradient(ellipse 55% 42% at 88% -6%, rgba(245, 158, 11, 0.14), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 12% 8%, rgba(251, 191, 36, 0.08), transparent 65%);
-}
-
-.summer-sunbeams {
-  position: absolute;
-  top: -120px;
-  right: -120px;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 195deg,
-    transparent 0deg,
-    rgba(253, 224, 71, 0.09) 14deg,
-    transparent 30deg,
-    rgba(251, 191, 36, 0.07) 48deg,
-    transparent 64deg,
-    rgba(253, 224, 71, 0.08) 82deg,
-    transparent 100deg,
-    transparent 360deg
-  );
-  filter: blur(18px);
-  animation: summer-sun-breathe 12s ease-in-out infinite;
-}
-
-@keyframes summer-sun-breathe {
-  0%, 100% { opacity: 0.72; transform: scale(1) rotate(0deg); }
-  50%       { opacity: 1;    transform: scale(1.06) rotate(4deg); }
-}
 
 /* ═══════════════════════════════════════════════════════
    2. RAINY SEASON — বর্ষা (আষাঢ় – শ্রাবণ)
@@ -649,8 +609,633 @@ html[data-season="late_autumn"] .footer {
   border-color: #B91C1C;
 }
 
+/* ═══════════════════════════════════════════════════════
+   CHRISTMAS THEME DECOR (Sitewide — Active ONLY during
+   the configured Christmas celebration dates)
+   Includes: pine & fairy-light garland, golden bells &
+   swaying baubles, evergreen wreath & candy cane,
+   decorated Christmas tree with gifts, stockings & snowman.
+═══════════════════════════════════════════════════════ */
+html[data-christmas-decor="true"] .navbar {
+  border-bottom-color: rgba(212, 175, 55, 0.35);
+}
+
+html[data-christmas-decor="true"] .footer {
+  padding-bottom: calc(2rem + 56px);
+}
+
+.xmas-theme-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.xmas-ambient-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 28% at 50% 0%, rgba(212, 175, 55, 0.1), transparent 68%),
+    radial-gradient(ellipse 40% 28% at 0% 100%, rgba(22, 101, 52, 0.1), transparent 65%),
+    radial-gradient(ellipse 40% 28% at 100% 100%, rgba(185, 28, 28, 0.08), transparent 65%);
+}
+
+[data-theme="light"] .xmas-ambient-glow {
+  background:
+    radial-gradient(ellipse 65% 28% at 50% 0%, rgba(212, 175, 55, 0.09), transparent 68%),
+    radial-gradient(ellipse 40% 28% at 0% 100%, rgba(22, 101, 52, 0.07), transparent 65%),
+    radial-gradient(ellipse 40% 28% at 100% 100%, rgba(185, 28, 28, 0.06), transparent 65%);
+}
+
+/* Top draped pine garland + twinkling fairy lights directly below navbar */
+.xmas-garland-bar {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  height: 36px;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.xmas-garland-swag {
+  flex: 1 0 180px;
+  height: 36px;
+  overflow: visible;
+}
+
+.xmas-bulb {
+  animation: xmas-twinkle var(--bulb-speed, 2.4s) ease-in-out var(--bulb-delay, 0s) infinite;
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.96; filter: drop-shadow(0 0 4px currentColor); }
+  50%       { opacity: 0.42; filter: none; }
+}
+
+/* Top-left Bells & Baubles + Top-right Wreath & Candy Cane */
+.xmas-corner-top {
+  position: fixed;
+  top: calc(var(--nav-height) + 8px);
+  width: 118px;
+  height: 132px;
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+.xmas-decor-tl {
+  left: 10px;
+}
+
+.xmas-decor-tr {
+  right: 10px;
+}
+
+.xmas-pendulum {
+  transform-origin: top center;
+  animation: xmas-swing var(--swing-speed, 4.6s) ease-in-out var(--swing-delay, 0s) infinite;
+}
+
+@keyframes xmas-swing {
+  0%, 100% { transform: rotate(-3.2deg); }
+  50%       { transform: rotate(3.2deg); }
+}
+
+/* Bottom-left Decorated Tree & Gifts + Bottom-right Stockings, Snowman & Candy Cane */
+.xmas-corner-bottom {
+  position: fixed;
+  bottom: 4px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.xmas-decor-bl {
+  left: 12px;
+  width: 132px;
+  height: 146px;
+}
+
+.xmas-decor-br {
+  right: 12px;
+  width: 134px;
+  height: 118px;
+}
+
+.xmas-star-glow {
+  animation: xmas-star-pulse 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes xmas-star-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.65; }
+}
+
+/* ═══════════════════════════════════════════════════════
+   NEW YEAR THEME DECOR (Sitewide — Active ONLY during
+   the configured New Year celebration date, Jan 1)
+   Includes: floating glowing sky lanterns (ফানুস) and
+   animated celebratory starburst fireworks.
+═══════════════════════════════════════════════════════ */
+html[data-new-year-decor="true"] .navbar {
+  border-bottom-color: rgba(250, 204, 21, 0.35);
+}
+
+.ny-theme-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ny-ambient-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 32% at 50% 0%, rgba(250, 204, 21, 0.09), transparent 68%),
+    radial-gradient(ellipse 45% 26% at 15% 95%, rgba(249, 115, 22, 0.08), transparent 65%),
+    radial-gradient(ellipse 45% 26% at 85% 95%, rgba(234, 179, 8, 0.07), transparent 65%);
+}
+
+[data-theme="light"] .ny-ambient-glow {
+  background:
+    radial-gradient(ellipse 65% 32% at 50% 0%, rgba(234, 179, 8, 0.08), transparent 68%),
+    radial-gradient(ellipse 45% 26% at 15% 95%, rgba(234, 88, 12, 0.06), transparent 65%),
+    radial-gradient(ellipse 45% 26% at 85% 95%, rgba(202, 138, 4, 0.06), transparent 65%);
+}
+
+/* Floating Glowing Sky Lanterns (ফানুস) */
+.ny-lantern {
+  position: absolute;
+  bottom: -70px;
+  left: var(--lantern-x, 50%);
+  width: var(--lantern-size, 36px);
+  height: calc(var(--lantern-size, 36px) * 1.32);
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 10px rgba(251, 146, 60, 0.55));
+  animation: ny-lantern-rise var(--lantern-duration, 18s) linear var(--lantern-delay, 0s) infinite;
+}
+
+[data-theme="light"] .ny-lantern {
+  filter: drop-shadow(0 2px 6px rgba(217, 119, 6, 0.35));
+}
+
+.ny-lantern-flame {
+  animation: ny-flame-flicker 1.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes ny-lantern-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) rotate(-2deg) scale(0.88);
+  }
+  10% {
+    opacity: var(--lantern-opacity, 0.85);
+  }
+  35% {
+    transform: translate3d(var(--lantern-drift, 24px), -38vh, 0) rotate(2.5deg) scale(0.98);
+  }
+  70% {
+    opacity: var(--lantern-opacity, 0.85);
+    transform: translate3d(calc(var(--lantern-drift, 24px) * -0.65), -76vh, 0) rotate(-2deg) scale(0.92);
+  }
+  92% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--lantern-drift, 24px) * 0.4), -114vh, 0) rotate(1.5deg) scale(0.82);
+  }
+}
+
+@keyframes ny-flame-flicker {
+  0%, 100% { opacity: 0.95; }
+  50%       { opacity: 0.68; }
+}
+
+/* Celebratory Fireworks Bursts */
+.ny-firework {
+  position: absolute;
+  top: var(--fw-y, 18%);
+  left: var(--fw-x, 20%);
+  width: var(--fw-size, 118px);
+  height: var(--fw-size, 118px);
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 8px var(--fw-glow, rgba(250, 204, 21, 0.65)));
+  animation: ny-firework-burst var(--fw-duration, 6.4s) ease-out var(--fw-delay, 0s) infinite;
+}
+
+[data-theme="light"] .ny-firework {
+  filter: drop-shadow(0 0 4px var(--fw-glow, rgba(217, 119, 6, 0.4)));
+}
+
+@keyframes ny-firework-burst {
+  0%, 10% {
+    opacity: 0;
+    transform: scale(0.12) rotate(0deg);
+  }
+  20% {
+    opacity: 0.95;
+    transform: scale(0.75) rotate(8deg);
+  }
+  34% {
+    opacity: 0.88;
+    transform: scale(1.06) rotate(16deg);
+  }
+  48% {
+    opacity: 0;
+    transform: scale(1.22) rotate(22deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22) rotate(22deg);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   DURGA PUJA FESTIVAL DECOR (Sitewide — Active ONLY during
+   the verified Bangladesh Panjika Durga Puja dates)
+   Layered onto Sharot's Kash flowers & alpana:
+   - Marigold & mango-leaf toran garland (গাঁদা ও আমপাতা)
+   - Hanging golden temple bell & sacred Trinetra-lotus crest
+   - Traditional Dhak & glowing clay diyas (প্রদীপ)
+   - Gently drifting Shiuli flowers (শিউলি ফুল)
+═══════════════════════════════════════════════════════ */
+html[data-durga-puja-peak="true"] .navbar {
+  border-bottom-color: rgba(220, 38, 38, 0.42);
+}
+
+html[data-durga-puja-peak="true"] .footer {
+  padding-bottom: calc(2rem + 56px);
+}
+
+.puja-theme-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Top Marigold & Mango-Leaf Toran Garland */
+.puja-toran-bar {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  height: 40px;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.94;
+}
+
+.puja-toran-swag {
+  flex: 1 0 180px;
+  height: 40px;
+  overflow: visible;
+}
+
+/* Top-Left Bell & Shankha + Top-Right Sacred Trinetra-Lotus Medallion */
+.puja-corner-top {
+  position: fixed;
+  top: calc(var(--nav-height) + 12px);
+  width: 112px;
+  height: 132px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.puja-decor-tl {
+  left: 10px;
+}
+
+.puja-decor-tr {
+  right: 10px;
+}
+
+.puja-pendulum {
+  transform-origin: top center;
+  animation: puja-gentle-swing var(--puja-swing, 5.2s) ease-in-out var(--puja-delay, 0s) infinite;
+}
+
+@keyframes puja-gentle-swing {
+  0%, 100% { transform: rotate(-2.8deg); }
+  50%       { transform: rotate(2.8deg); }
+}
+
+/* Bottom-Left Clay Diya & Lotus + Bottom-Right Dhak & Glowing Diya */
+.puja-corner-bottom {
+  position: fixed;
+  bottom: 4px;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.puja-decor-bl {
+  left: 14px;
+  width: 126px;
+  height: 82px;
+}
+
+.puja-decor-br {
+  right: 14px;
+  width: 132px;
+  height: 92px;
+}
+
+.puja-diya-flame {
+  transform-origin: bottom center;
+  animation: puja-flame-dance 1.7s ease-in-out infinite;
+}
+
+@keyframes puja-flame-dance {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.96; }
+  50%       { transform: scaleY(1.12) scaleX(0.92); opacity: 0.8; }
+}
+
+/* Drifting Shiuli Flowers (শিউলি ফুল — white petals + bright orange stem) */
+.puja-shiuli {
+  position: absolute;
+  top: -22px;
+  left: var(--shiuli-x, 50%);
+  width: var(--shiuli-size, 18px);
+  height: var(--shiuli-size, 18px);
+  opacity: var(--shiuli-opacity, 0.78);
+  will-change: transform;
+  animation: puja-shiuli-fall var(--shiuli-duration, 13s) linear var(--shiuli-delay, 0s) infinite;
+}
+
+@keyframes puja-shiuli-fall {
+  0%   { transform: translate3d(0, -20px, 0) rotate(0deg); }
+  25%  { transform: translate3d(var(--shiuli-drift, 24px), 27vh, 0) rotate(90deg); }
+  50%  { transform: translate3d(calc(var(--shiuli-drift, 24px) * -0.5), 55vh, 0) rotate(180deg); }
+  75%  { transform: translate3d(calc(var(--shiuli-drift, 24px) * 0.7), 82vh, 0) rotate(270deg); }
+  100% { transform: translate3d(calc(var(--shiuli-drift, 24px) * -0.3), 106vh, 0) rotate(360deg); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   POHELA BOISHAKH DECOR (Sitewide — Active ONLY during
+   the configured Pohela Boishakh dates, April 14–15)
+   Iconic Lal-Shada (লাল-সাদা) Bengali New Year decor:
+   - Red & white scalloped folk alpana bunting below navbar
+   - Mangal Shobhajatra folk Owl (প্যাঁচা) & Hand Fan (হাতপাখা)
+   - Bengali Alpana + Ektara (একতারা) & Mangal Ghat (মঙ্গল ঘট)
+   - Gently drifting red & white festive petals
+═══════════════════════════════════════════════════════ */
+html[data-boishakh-decor="true"] .navbar {
+  border-bottom-color: rgba(220, 38, 38, 0.42);
+}
+
+html[data-boishakh-decor="true"] .footer {
+  padding-bottom: calc(2rem + 56px);
+}
+
+.boishakh-theme-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Top Lal-Shada Scalloped Bengali Folk Bunting */
+.boishakh-bunting-bar {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  height: 36px;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.94;
+}
+
+.boishakh-bunting-swag {
+  flex: 1 0 180px;
+  height: 36px;
+  overflow: visible;
+}
+
+/* Top-Left Folk Owl (প্যাঁচা) & Top-Right Traditional Hand Fan (হাতপাখা) */
+.boishakh-corner-top {
+  position: fixed;
+  top: calc(var(--nav-height) + 12px);
+  width: 112px;
+  height: 128px;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.boishakh-decor-tl {
+  left: 10px;
+}
+
+.boishakh-decor-tr {
+  right: 10px;
+}
+
+.boishakh-pendulum {
+  transform-origin: top center;
+  animation: boishakh-swing var(--bsk-swing, 5s) ease-in-out var(--bsk-delay, 0s) infinite;
+}
+
+@keyframes boishakh-swing {
+  0%, 100% { transform: rotate(-2.8deg); }
+  50%       { transform: rotate(2.8deg); }
+}
+
+/* Bottom-Left Ektara & Alpana + Bottom-Right Mangal Ghat & Alpana */
+.boishakh-corner-bottom {
+  position: fixed;
+  bottom: 4px;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.boishakh-decor-bl {
+  left: 12px;
+  width: 128px;
+  height: 122px;
+}
+
+.boishakh-decor-br {
+  right: 12px;
+  width: 126px;
+  height: 112px;
+}
+
+/* Gently Drifting Red & White Festive Petals */
+.boishakh-petal {
+  position: absolute;
+  top: -18px;
+  left: var(--bp-x, 50%);
+  width: var(--bp-size, 11px);
+  height: calc(var(--bp-size, 11px) * 0.72);
+  border-radius: 75% 25% 70% 30% / 60% 40% 60% 40%;
+  background: var(--bp-color, #DC2626);
+  border: 0.5px solid rgba(153, 27, 27, 0.25);
+  opacity: var(--bp-opacity, 0.72);
+  will-change: transform;
+  animation: boishakh-petal-fall var(--bp-duration, 12s) linear var(--bp-delay, 0s) infinite;
+}
+
+@keyframes boishakh-petal-fall {
+  0%   { transform: translate3d(0, -18px, 0) rotate(0deg); }
+  25%  { transform: translate3d(var(--bp-drift, 26px), 26vh, 0) rotate(90deg); }
+  50%  { transform: translate3d(calc(var(--bp-drift, 26px) * -0.5), 54vh, 0) rotate(185deg); }
+  75%  { transform: translate3d(calc(var(--bp-drift, 26px) * 0.7), 81vh, 0) rotate(275deg); }
+  100% { transform: translate3d(calc(var(--bp-drift, 26px) * -0.3), 106vh, 0) rotate(360deg); }
+}
+
 /* ─── RESPONSIVE SEASONAL ADJUSTMENTS ─── */
+@media (max-width: 1024px) {
+  .boishakh-corner-top {
+    width: 88px;
+    height: 102px;
+    opacity: 0.82;
+  }
+  .boishakh-decor-bl {
+    width: 102px;
+    height: 96px;
+    opacity: 0.84;
+  }
+  .boishakh-decor-br {
+    width: 100px;
+    height: 90px;
+    opacity: 0.84;
+  }
+  .puja-corner-top {
+    width: 88px;
+    height: 104px;
+    opacity: 0.8;
+  }
+  .puja-decor-bl {
+    width: 100px;
+    height: 66px;
+    opacity: 0.82;
+  }
+  .puja-decor-br {
+    width: 106px;
+    height: 76px;
+    opacity: 0.82;
+  }
+  .xmas-corner-top {
+    width: 92px;
+    height: 104px;
+    opacity: 0.78;
+  }
+  .xmas-decor-bl {
+    width: 104px;
+    height: 116px;
+    opacity: 0.8;
+  }
+  .xmas-decor-br {
+    width: 106px;
+    height: 94px;
+    opacity: 0.8;
+  }
+}
+
 @media (max-width: 768px) {
+  html[data-boishakh-decor="true"] .footer {
+    padding-bottom: calc(2rem + 48px);
+  }
+  .boishakh-bunting-bar {
+    height: 26px;
+  }
+  .boishakh-bunting-swag {
+    flex: 1 0 130px;
+    height: 26px;
+  }
+  .boishakh-corner-top {
+    width: 64px;
+    height: 76px;
+    opacity: 0.76;
+  }
+  .boishakh-decor-tl { left: 4px; }
+  .boishakh-decor-tr { right: 4px; }
+  .boishakh-decor-bl {
+    left: 6px;
+    width: 76px;
+    height: 74px;
+    opacity: 0.78;
+  }
+  .boishakh-decor-br {
+    right: 6px;
+    width: 74px;
+    height: 68px;
+    opacity: 0.78;
+  }
+  html[data-durga-puja-peak="true"] .footer {
+    padding-bottom: calc(2rem + 48px);
+  }
+  .puja-toran-bar {
+    height: 28px;
+  }
+  .puja-toran-swag {
+    flex: 1 0 130px;
+    height: 28px;
+  }
+  .puja-corner-top {
+    width: 64px;
+    height: 76px;
+    opacity: 0.74;
+  }
+  .puja-decor-tl { left: 4px; }
+  .puja-decor-tr { right: 4px; }
+  .puja-decor-bl {
+    left: 6px;
+    width: 76px;
+    height: 50px;
+    opacity: 0.78;
+  }
+  .puja-decor-br {
+    right: 6px;
+    width: 82px;
+    height: 58px;
+    opacity: 0.78;
+  }
+  html[data-christmas-decor="true"] .footer {
+    padding-bottom: calc(2rem + 48px);
+  }
+  .xmas-garland-bar {
+    height: 26px;
+  }
+  .xmas-garland-swag {
+    flex: 1 0 130px;
+    height: 26px;
+  }
+  .xmas-corner-top {
+    width: 68px;
+    height: 78px;
+    opacity: 0.72;
+  }
+  .xmas-decor-tl { left: 4px; }
+  .xmas-decor-tr { right: 4px; }
+  .xmas-decor-bl {
+    left: 6px;
+    width: 76px;
+    height: 86px;
+    opacity: 0.74;
+  }
+  .xmas-decor-br {
+    right: 6px;
+    width: 78px;
+    height: 70px;
+    opacity: 0.74;
+  }
+  .ny-firework {
+    width: calc(var(--fw-size, 118px) * 0.68);
+    height: calc(var(--fw-size, 118px) * 0.68);
+  }
   .sharot-alpana {
     width: 120px;
     height: 120px;
@@ -679,15 +1264,10 @@ html[data-season="late_autumn"] .footer {
     width: 112px;
     margin: 0 -12px;
   }
-  .summer-sunbeams {
-    width: 320px;
-    height: 320px;
-  }
 }
 
 /* ─── REDUCED MOTION RESPECT ─── */
 @media (prefers-reduced-motion: reduce) {
-  .summer-sunbeams,
   .rain-lightning,
   .raindrop,
   .rain-ripple,
@@ -695,14 +1275,29 @@ html[data-season="late_autumn"] .footer {
   .paddy-stalk,
   .paddy-leaf,
   .snowflake,
-  .spring-particle {
+  .spring-particle,
+  .xmas-bulb,
+  .xmas-pendulum,
+  .xmas-star-glow,
+  .ny-lantern,
+  .ny-lantern-flame,
+  .ny-firework,
+  .puja-pendulum,
+  .puja-diya-flame,
+  .puja-shiuli,
+  .boishakh-pendulum,
+  .boishakh-petal {
     animation: none !important;
   }
   .raindrop,
   .rain-ripple,
   .rain-lightning,
   .snowflake,
-  .spring-particle {
+  .spring-particle,
+  .ny-lantern,
+  .ny-firework,
+  .puja-shiuli,
+  .boishakh-petal {
     display: none !important;
   }
 }

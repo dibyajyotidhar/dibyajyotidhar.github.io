@@ -65,7 +65,7 @@ window.SITE_NOTICES_CONFIG = {
         bn: 'গ্রীষ্ম',
         en: 'Summer',
         monthsBn: 'বৈশাখ – জ্যৈষ্ঠ',
-        particles: false, // Warm golden sunlight only — no falling particles
+        particles: false, // Clean default theme — no seasonal visual effect
       },
       rainy: {
         id: 'rainy',
