@@ -20,7 +20,7 @@ window.SITE_NOTICES_CONFIG = {
      Set enabled: false once MNP porting is complete.
   ───────────────────────────────────────────────────── */
   phoneNotice: {
-    enabled: true,
+    enabled: false,
     // Reuses the existing portfolio email address (never invent contact links)
     email: 'engr.dibya@gmail.com',
     // Optional: set to your existing WhatsApp link (e.g. 'https://wa.me/...') if added
