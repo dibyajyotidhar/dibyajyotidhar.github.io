@@ -38,7 +38,7 @@
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
 
-  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
   <link rel="stylesheet" href="css/seasonal.css?v=6" />
   <meta name="google-site-verification" content="GPYsn0Sru4KSsRlpfkyM4MJGYPemZuyghO6gbBAHk4c" />
   <link rel="canonical" href="https://dibya.tech/">
@@ -653,6 +653,9 @@
         <article class="project-card project-card-wide reveal-up" style="--delay:0.2s" aria-label="AALAYA — House Rent &amp; Property Management Software">
           <div class="project-card-top">
             <div class="project-badges-row">
+              <div class="project-type-badge badge-personal">
+                <i class="fa-solid fa-user-gear" aria-hidden="true"></i> Personal Project
+              </div>
               <div class="project-type-badge badge-dev">
                 <i class="fa-brands fa-windows" aria-hidden="true"></i> AALAYA v4.0.0 · Offline Released
               </div>
@@ -708,6 +711,108 @@
               <a href="house-rent-management.html" class="btn btn-sm btn-primary">
                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> View Details
               </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FoodBees -->
+        <article class="project-card project-card-wide reveal-up" style="--delay:0.25s" aria-label="FoodBees — University Project">
+          <div class="project-card-top">
+            <div class="project-badges-row">
+              <div class="project-type-badge badge-university">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> University Project
+              </div>
+              <div class="project-type-badge badge-manual">
+                <i class="fa-solid fa-seedling" aria-hidden="true"></i> FoodBees · North South University
+              </div>
+              <div class="project-type-badge badge-auto">
+                <i class="fa-solid fa-globe" aria-hidden="true"></i> Live Read-Only Demo
+              </div>
+            </div>
+            <div class="project-brand-header">
+              <img
+                src="images/foodbees-logo.png?v=2"
+                alt="FoodBees brand logo"
+                class="project-brand-logo"
+                width="44"
+                height="44"
+                loading="lazy"
+              />
+              <div>
+                <h3 class="project-title">FoodBees: A Web Application for Distributing the Leftover Food to Underprivileged People of Dhaka City</h3>
+                <p class="project-subtitle">
+                  North South University · Team: Dibya Jyoti Dhar &amp; Iffat Aurin · Supervisor: Mohammad Rezaul Islam (Senior Lecturer, NSU)
+                </p>
+              </div>
+            </div>
+            <p class="project-desc">
+              A full-stack civic food-rescue web platform connecting surplus food donors (restaurants, caterers, and households) with NID-verified volunteers to collect, conserve, and distribute untouched leftover food to underprivileged communities across Dhaka City.
+            </p>
+            <div class="project-coverage project-coverage-4col">
+              <div class="coverage-item">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                <span>3 Role-Based Portals (Donor, Volunteer, Admin)</span>
+              </div>
+              <div class="coverage-item">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                <span>Private NID Verification &amp; PDF Compression</span>
+              </div>
+              <div class="coverage-item">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                <span>Live Impact Ledger &amp; Research Brief</span>
+              </div>
+              <div class="coverage-item">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                <span>Neon Postgres &amp; Read-Only Showcase Mode</span>
+              </div>
+            </div>
+            <div class="project-demo-note">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              <span>Interactive read-only demo available — click any predefined demo account on the <code>/login</code> page (Admin, Verified/Pending Donor, Verified/Pending Volunteer) to explore all portals safely.</span>
+            </div>
+          </div>
+          <div class="project-card-bottom">
+            <div class="project-tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">PostgreSQL (Neon)</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Render</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">Vanilla JavaScript</span>
+              <span class="tag">bcryptjs</span>
+              <span class="tag">Multer</span>
+              <span class="tag">pdf-lib</span>
+            </div>
+            <div class="project-actions">
+              <a
+                href="https://foodbees.onrender.com/"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-sm btn-primary"
+                title="Interactive read-only demo — click any predefined demo account on the /login page to explore all portals safely."
+              >
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo
+              </a>
+              <a
+                href="https://github.com/Dibya888/FoodBees"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-sm btn-outline"
+              >
+                <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+              </a>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline"
+                data-project-modal-open="foodbeesModalOverlay"
+                aria-haspopup="dialog"
+                aria-controls="foodbeesModalOverlay"
+              >
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i> View Details
+              </button>
             </div>
           </div>
         </article>
@@ -1269,7 +1374,139 @@
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <!-- ═══════════════════════════════════════
+       FOODBEES PROJECT DETAILS MODAL
+  ═══════════════════════════════════════ -->
+  <div class="modal-overlay" id="foodbeesModalOverlay" data-project-modal hidden>
+    <div
+      class="modal-box project-modal-box"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="foodbeesModalTitle"
+      aria-describedby="foodbeesModalDesc"
+      tabindex="-1"
+    >
+      <div class="project-modal-header">
+        <div>
+          <div class="project-badges-row project-modal-badges">
+            <span class="project-type-badge badge-university">
+              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> University Project
+            </span>
+            <span class="project-type-badge badge-manual">
+              <i class="fa-solid fa-seedling" aria-hidden="true"></i> FoodBees · North South University
+            </span>
+          </div>
+          <div class="project-brand-header">
+            <img
+              src="images/foodbees-logo.png?v=2"
+              alt="FoodBees brand logo"
+              class="project-brand-logo"
+              width="44"
+              height="44"
+              loading="lazy"
+            />
+            <h3 class="project-modal-title" id="foodbeesModalTitle">
+              FoodBees: A Web Application for Distributing the Leftover Food to Underprivileged People of Dhaka City
+            </h3>
+          </div>
+        </div>
+        <button type="button" class="project-modal-close" data-project-modal-close aria-label="Close FoodBees project details">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="project-modal-body">
+        <div class="project-modal-meta">
+          <div class="project-modal-meta-item">
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span><strong>Team:</strong> Dibya Jyoti Dhar &amp; Iffat Aurin</span>
+          </div>
+          <div class="project-modal-meta-item">
+            <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+            <span><strong>Supervisor:</strong> Mohammad Rezaul Islam (Senior Lecturer, North South University)</span>
+          </div>
+        </div>
+
+        <div class="project-modal-section">
+          <h4 class="project-modal-heading">Overview</h4>
+          <p id="foodbeesModalDesc">
+            FoodBees tackles the urban food logistics paradox in Bangladesh—where millions of tonnes of edible food are wasted annually while millions still face food insecurity—through a browser-based 3-stage rescue workflow: <strong>Items Collection</strong>, <strong>Hygiene &amp; Conservation Check</strong>, and <strong>Rapid Community Distribution</strong>.
+          </p>
+        </div>
+
+        <div class="project-modal-section">
+          <h4 class="project-modal-heading">Key Features &amp; Engineering Highlights</h4>
+          <div class="project-modal-highlights">
+            <div class="project-modal-highlight">
+              <div class="project-modal-highlight-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+              <div>
+                <h5>Three Role-Based Portals</h5>
+                <p>Donor Portal (post surplus meals/goods with pickup windows, hygiene notes, and photos; track live 5-stage progress), Volunteer Dispatch Desk (filter open Dhaka pickups by area/category, atomically claim missions, log conservation checks and people served), and Admin Control Center (verify NIDs, dispatch volunteers, manage inquiries).</p>
+              </div>
+            </div>
+            <div class="project-modal-highlight">
+              <div class="project-modal-highlight-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+              <div>
+                <h5>Private NID Verification &amp; Lossless PDF Compression</h5>
+                <p>Applicants upload Bangladesh NID PDFs (up to 2 MB), which are validated, losslessly compressed via <code>pdf-lib</code> + Flate compression to &le; 1 MB without readability loss, stored privately in PostgreSQL <code>BYTEA</code>, and inspected inline only by authenticated Admins.</p>
+              </div>
+            </div>
+            <div class="project-modal-highlight">
+              <div class="project-modal-highlight-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div>
+              <div>
+                <h5>Live Impact Ledger &amp; Research Brief</h5>
+                <p>Real-time homepage stats and dispatch ledger driven directly from PostgreSQL, plus an editorial research page with custom vector charts using 2024–2025 UNEP, FAO/World Bank, IPC, Global Hunger Index, and BDHS datasets.</p>
+              </div>
+            </div>
+            <div class="project-modal-highlight">
+              <div class="project-modal-highlight-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+              <div>
+                <h5>Persistent Cloud Architecture &amp; Showcase Lock</h5>
+                <p>Built with a dual-mode Neon PostgreSQL / SQLite adapter storing all tables, sessions, photos, and private NID PDFs in Postgres for Render Free Tier persistence, plus a toggleable Read-Only Showcase Mode using HMAC-signed stateless cookies so portfolio visitors can test Admin, Donor, and Volunteer portals safely via predefined demo logins.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-modal-section">
+          <h4 class="project-modal-heading">Technology Stack</h4>
+          <div class="project-tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Express</span>
+            <span class="tag">PostgreSQL (Neon)</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Render</span>
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Vanilla JavaScript</span>
+            <span class="tag">bcryptjs</span>
+            <span class="tag">Multer</span>
+            <span class="tag">pdf-lib</span>
+          </div>
+        </div>
+
+        <div class="project-demo-note project-demo-note-modal">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <span><strong>Live Demo Tip:</strong> Interactive read-only demo available — click any predefined demo account on the <code>/login</code> page (Admin, Verified/Pending Donor, Verified/Pending Volunteer) to explore all portals safely.</span>
+        </div>
+      </div>
+
+      <div class="project-modal-footer">
+        <a href="https://foodbees.onrender.com/" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Open Live Demo
+        </a>
+        <a href="https://github.com/Dibya888/FoodBees" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
+          <i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub
+        </a>
+        <button type="button" class="btn btn-sm btn-outline project-modal-dismiss" data-project-modal-close>
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=2"></script>
   <script src="js/site-config.js?v=5"></script>
   <script src="js/snow-playground.js?v=10"></script>
   <script src="js/notices.js?v=4"></script>

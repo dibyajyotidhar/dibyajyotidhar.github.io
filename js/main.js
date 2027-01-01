@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initYear();
   initContactForm();
+  initProjectModals();
 });
 
 /* ═══════════════════════════════════════════════════════
@@ -498,5 +499,83 @@ function initSuccessModal(returnFocusEl) {
   });
 
   openSuccessModal = open;
+}
+
+/* ═══════════════════════════════════════════════════════
+   PROJECT DETAILS MODALS (e.g. FoodBees)
+   Accessible modal open/close with Escape, backdrop click,
+   and focus return to the trigger button.
+═══════════════════════════════════════════════════════ */
+function initProjectModals() {
+  const triggers = document.querySelectorAll('[data-project-modal-open]');
+  if (!triggers.length) return;
+
+  let activeOverlay = null;
+  let lastTrigger   = null;
+
+  function openModal(overlay, trigger) {
+    if (!overlay) return;
+    activeOverlay = overlay;
+    lastTrigger   = trigger || null;
+    overlay.hidden = false;
+    requestAnimationFrame(() => overlay.classList.add('is-open'));
+    document.body.style.overflow = 'hidden';
+    const dialog = overlay.querySelector('[role="dialog"]');
+    if (dialog) dialog.focus();
+    document.addEventListener('keydown', onKeydown);
+  }
+
+  function closeModal() {
+    if (!activeOverlay) return;
+    const overlay = activeOverlay;
+    activeOverlay = null;
+    overlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', onKeydown);
+
+    const finishHide = () => {
+      overlay.hidden = true;
+    };
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      finishHide();
+    } else {
+      overlay.addEventListener('transitionend', function onEnd(e) {
+        if (e.target !== overlay) return;
+        finishHide();
+        overlay.removeEventListener('transitionend', onEnd);
+      });
+      // Safety fallback in case transitionend doesn't fire
+      window.setTimeout(() => {
+        if (!overlay.classList.contains('is-open')) finishHide();
+      }, 320);
+    }
+
+    if (lastTrigger) {
+      lastTrigger.focus();
+      lastTrigger = null;
+    }
+  }
+
+  function onKeydown(e) {
+    if (e.key === 'Escape') closeModal();
+  }
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-project-modal-open');
+      const overlay  = targetId ? document.getElementById(targetId) : null;
+      openModal(overlay, btn);
+    });
+  });
+
+  document.querySelectorAll('[data-project-modal]').forEach((overlay) => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal();
+    });
+    overlay.querySelectorAll('[data-project-modal-close]').forEach((closeBtn) => {
+      closeBtn.addEventListener('click', closeModal);
+    });
+  });
 }
 
